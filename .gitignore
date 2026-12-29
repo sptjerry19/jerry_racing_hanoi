@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+*.blend1
+.env
+.env.*
+.work/
+# Songs stay on this computer: they are large, and mostly not ours to pass on.
+public/music/*
+!public/music/DOC-TRUOC.txt

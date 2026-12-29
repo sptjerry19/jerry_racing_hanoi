@@ -1,0 +1,32 @@
+{
+  "name": "vd3-racing",
+  "version": "0.1.0",
+  "description": "Lái xe trên Vành đai 3 Hà Nội - bản lái thử khối xám",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.16 || ^24 || >=26"
+  },
+  "scripts": {
+    "dev": "vite --port 5191",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "vite preview --port 5192",
+    "drive": "node tools/drive-check.mjs",
+    "menu": "node tools/menu-check.mjs",
+    "traffic": "node tools/traffic-check.mjs",
+    "cars": "bash tools/blender/export-cars.sh"
+  },
+  "dependencies": {
+    "meshoptimizer": "^1.1.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

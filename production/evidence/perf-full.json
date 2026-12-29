@@ -1,0 +1,325 @@
+{
+ "quality": "high",
+ "target": "95% of frames within 16.7 ms",
+ "mode": "3 x 60 s",
+ "scenes": {
+  "empty": {
+   "drives": [
+    {
+     "road": "deck",
+     "kmh": 200,
+     "metres": 3859,
+     "frames": 7175,
+     "p50": 6,
+     "p95": 11.4,
+     "p99": 16.5,
+     "worst": 250.4,
+     "onTimePercent": 99.9,
+     "scriptP95": 8.5,
+     "scriptWorst": 249.1,
+     "longestJob": 18.6,
+     "calls": 436,
+     "triangles": 882433,
+     "heapMB": 134,
+     "geometries": 518,
+     "textures": 239,
+     "tiles": {
+      "shown": 33,
+      "delayMedian": 0.01,
+      "delayWorst": 0.03,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    },
+    {
+     "road": "ground",
+     "kmh": 120,
+     "metres": 2287,
+     "frames": 7324,
+     "p50": 5.8,
+     "p95": 11.4,
+     "p99": 16.6,
+     "worst": 1616.2,
+     "onTimePercent": 99.82,
+     "scriptP95": 8.2,
+     "scriptWorst": 22.2,
+     "longestJob": 6.5,
+     "calls": 336,
+     "triangles": 778351,
+     "heapMB": 117,
+     "geometries": 448,
+     "textures": 231,
+     "tiles": {
+      "shown": 20,
+      "delayMedian": 0.02,
+      "delayWorst": 0.05,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    },
+    {
+     "road": "tour",
+     "kmh": 100,
+     "metres": 1826,
+     "frames": 7135,
+     "p50": 6.5,
+     "p95": 11.5,
+     "p99": 16.5,
+     "worst": 22.3,
+     "onTimePercent": 99.96,
+     "scriptP95": 8.9,
+     "scriptWorst": 21.6,
+     "longestJob": 6.1,
+     "calls": 373,
+     "triangles": 731503,
+     "heapMB": 115,
+     "geometries": 522,
+     "textures": 238,
+     "tiles": {
+      "shown": 15,
+      "delayMedian": 0.01,
+      "delayWorst": 0.03,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    }
+   ],
+   "wholeFrameMs": {
+    "Keangnam": 8.5,
+    "Trung Hòa": 7.4,
+    "phố nhà ống": 6.4
+   }
+  },
+  "porsche": {
+   "drives": [
+    {
+     "road": "deck",
+     "kmh": 200,
+     "metres": 3872,
+     "frames": 6755,
+     "p50": 10.9,
+     "p95": 11.4,
+     "p99": 16.6,
+     "worst": 38.3,
+     "onTimePercent": 99.85,
+     "scriptP95": 9.2,
+     "scriptWorst": 36,
+     "longestJob": 17.4,
+     "calls": 519,
+     "triangles": 1089431,
+     "heapMB": 126,
+     "geometries": 556,
+     "textures": 240,
+     "tiles": {
+      "shown": 33,
+      "delayMedian": 0.01,
+      "delayWorst": 0.03,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    },
+    {
+     "road": "ground",
+     "kmh": 120,
+     "metres": 2219,
+     "frames": 6653,
+     "p50": 6.6,
+     "p95": 11.5,
+     "p99": 16.6,
+     "worst": 3011.5,
+     "onTimePercent": 99.74,
+     "scriptP95": 9,
+     "scriptWorst": 35.4,
+     "longestJob": 5.1,
+     "calls": 419,
+     "triangles": 985721,
+     "heapMB": 126,
+     "geometries": 504,
+     "textures": 234,
+     "tiles": {
+      "shown": 19,
+      "delayMedian": 0.01,
+      "delayWorst": 0.06,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    },
+    {
+     "road": "tour",
+     "kmh": 100,
+     "metres": 1813,
+     "frames": 6557,
+     "p50": 10.9,
+     "p95": 11.9,
+     "p99": 16.7,
+     "worst": 28,
+     "onTimePercent": 99.83,
+     "scriptP95": 9.8,
+     "scriptWorst": 26.3,
+     "longestJob": 6.8,
+     "calls": 455,
+     "triangles": 938335,
+     "heapMB": 125,
+     "geometries": 561,
+     "textures": 239,
+     "tiles": {
+      "shown": 15,
+      "delayMedian": 0.01,
+      "delayWorst": 0.03,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    }
+   ],
+   "wholeFrameMs": {
+    "Keangnam": 9.1,
+    "Trung Hòa": 9,
+    "phố nhà ống": 6.6
+   }
+  },
+  "lamborghini": {
+   "drives": [
+    {
+     "road": "deck",
+     "kmh": 200,
+     "metres": 3876,
+     "frames": 6819,
+     "p50": 10.7,
+     "p95": 11.6,
+     "p99": 16.6,
+     "worst": 54.4,
+     "onTimePercent": 99.85,
+     "scriptP95": 9.2,
+     "scriptWorst": 44.1,
+     "longestJob": 20.9,
+     "calls": 513,
+     "triangles": 1059987,
+     "heapMB": 125,
+     "geometries": 553,
+     "textures": 240,
+     "tiles": {
+      "shown": 33,
+      "delayMedian": 0.01,
+      "delayWorst": 0.03,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    },
+    {
+     "road": "ground",
+     "kmh": 120,
+     "metres": 2339,
+     "frames": 7418,
+     "p50": 5.9,
+     "p95": 11.5,
+     "p99": 16.6,
+     "worst": 27.3,
+     "onTimePercent": 99.82,
+     "scriptP95": 8.9,
+     "scriptWorst": 19.7,
+     "longestJob": 6.9,
+     "calls": 413,
+     "triangles": 956381,
+     "heapMB": 123,
+     "geometries": 479,
+     "textures": 230,
+     "tiles": {
+      "shown": 20,
+      "delayMedian": 0.02,
+      "delayWorst": 0.07,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    },
+    {
+     "road": "tour",
+     "kmh": 100,
+     "metres": 1831,
+     "frames": 7236,
+     "p50": 6.2,
+     "p95": 11.5,
+     "p99": 16.5,
+     "worst": 22.2,
+     "onTimePercent": 99.96,
+     "scriptP95": 8.6,
+     "scriptWorst": 18.5,
+     "longestJob": 6.9,
+     "calls": 450,
+     "triangles": 908875,
+     "heapMB": 120,
+     "geometries": 562,
+     "textures": 239,
+     "tiles": {
+      "shown": 15,
+      "delayMedian": 0.01,
+      "delayWorst": 0.02,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    }
+   ],
+   "wholeFrameMs": {
+    "Keangnam": 7.1,
+    "Trung Hòa": 8.7,
+    "phố nhà ống": 7
+   }
+  }
+ },
+ "problems": [],
+ "coldLoad": {
+  "local": {
+   "playableSeconds": 3.41,
+   "kilobytes": 3682,
+   "tilesStanding": [
+    5,
+    5
+   ]
+  },
+  "20 Mbit/s, 40 ms": {
+   "playableSeconds": 2.38,
+   "kilobytes": 3670,
+   "tilesStanding": [
+    5,
+    5
+   ]
+  }
+ },
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "slowLine": {
+  "road": "deck",
+  "kmh": 200,
+  "metres": 3871,
+  "frames": 9504,
+  "p50": 5.6,
+  "p95": 11.1,
+  "p99": 11.2,
+  "worst": 22.2,
+  "onTimePercent": 99.99,
+  "scriptP95": 7.2,
+  "scriptWorst": 25.1,
+  "longestJob": 11.5,
+  "calls": 519,
+  "triangles": 1089431,
+  "heapMB": 130,
+  "geometries": 556,
+  "textures": 240,
+  "tiles": {
+   "shown": 33,
+   "delayMedian": 0.01,
+   "delayWorst": 0.03,
+   "errors": 0,
+   "failures": [],
+   "late": 0
+  }
+ },
+ "tookSeconds": 865
+}

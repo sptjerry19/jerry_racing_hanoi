@@ -1,0 +1,51 @@
+name,osm_id,height_m,floors,year,source,confidence,osm_height_m,osm_floors,osm_off_over_5pct,note
+Keangnam Landmark 72,way/1327061631,328.6,72,2011,https://www.skyscrapercenter.com/city/hanoi,measured,336,72,,"CVU ghi 328,6 m; vi.wikipedia và OSM 336 m; Wikidata 346 m. Hai tháp căn hộ 212 m theo cả hai nguồn"
+Dreamland Bonanza Duy Tân,way/852052702,120.1,30,,https://www.skyscrapercenter.com/building/dreamland-bonanza/29194,measured,,30,,"CVU ghi 120,1 m, không đánh dấu ước tính; bài quảng cáo của dự án ghi 31 tầng, đế 7 tầng"
+Thăng Long Number One A,way/661165863,152,40,2014,https://www.skyscrapercenter.com/complex/2285,measured,152,40,,trùng với vi.wikipedia
+Thăng Long Number One B,way/399349950,152,40,2015,https://www.skyscrapercenter.com/complex/2285,measured,152,40,,vi.wikipedia ghi 2014
+Bảo tàng Hà Nội,way/208255133,30.7,4,2010,https://vneconomy.vn/khanh-thanh-bao-tang-ha-noi.htm,measured,30.7,4,,"4 tầng nổi, 2 tầng hầm, kim tự tháp ngược"
+Toà nhà Handico,way/841154667,139.5,33,2016,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,139.5,33,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn; 33 tầng có thêm maisonoffice.vn (hoàn thành quý IV/2015)"
+Sunshine Center,way/843817928,150,36,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,150,32,floors,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn; số tầng: maisonoffice.vn và thuviennhadat.vn ghi 36, vi.wikipedia 39, OSM 32"
+Tòa nhà CT4 Vimeco,way/611909226,149.9,39,2017,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,150,39,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn; 39 tầng có thêm vietnamnet.vn/ha-noi-doc-dao-chung-cu-cao-cap-ct4-vimeco-295604.html"
+West 1 & 2,way/1194822418,135,38,2020,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,,39,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn; vietnamnet.vn (khánh thành) ghi 38 tầng, thuviennhadat.vn 39, CVU ước tính 140 m theo 41 tầng"
+West 3,way/841154665,,35,2020,https://vietnamnet.vn/khanh-thanh-du-an-vinhomes-west-point-637353.html,measured,,35,,"CVU ghi 41 tầng cho cả ba tòa, có vẻ nhầm"
+HUD Tower,way/849491260,125,32,,https://batdongsan.com.vn/nha-dat-ban-hud-tower,estimated,,32,,"125 m chỉ thấy trong một tin rao, trang gốc từ chối đọc tự động; hai tháp 27 và 32 tầng: baodautu.vn d219487"
+Vinata Tower,way/891177227,106,31,2018,https://www.skyscrapercenter.com/building/vinata-tower/49476,estimated,,31,,CVU ước tính từ số tầng; 31 tầng có thêm vnexpress.net 3605497
+GoldSeason Autumn,way/868988138,116,35,,https://www.skyscrapercenter.com/building/gold-season-autumn/42328,estimated,,35,,CVU ước tính theo 34 tầng; thuviennhadat.vn ghi dự án 27-35 tầng
+FLC Complex,way/527421916,,38,2016,https://thuviennhadat.vn/du-an-bat-dong-san/flc-complex-36-pham-hung-852.html,measured,147,39,,"OSM ghi 39 tầng, 147 m; không tìm thấy nguồn cho số mét"
+IDMC Duy Tân Building,way/852052699,,27,2020,https://www.cushmanwakefield.com/en/vietnam/properties/for-lease/office/cau-giay-district/hanoi/15-pham-hung/office-space-for-lease-idmc-duy-tan-15-pham-hung-l,measured,,30,floors,"nguồn ghi ""30 tầng, bao gồm ba tầng hầm"": 27 tầng nổi nếu hiểu đúng câu này. Game dùng 30 tầng nổi"
+An Bình Plaza,way/880291502,,31,,https://cafeland.vn/du-an/an-binh-plaza-du-an-chung-cu-tai-nam-tu-liem-3594.html,measured,,31,,
+Mỹ Đình Plaza,way/879841418,,25,,https://vnexpress.net/mo-ban-can-ho-my-dinh-plaza-2724495.html,measured,,25,,
+Mỹ Đình Plaza 2,way/879841419,,28,,https://thuviennhadat.vn/du-an-bat-dong-san/my-dinh-plaza-2-443.html,measured,,28,,
+The Garden Hill A,way/880291493,,25,,https://muaban.net/du-an/ha-noi/the-garden-hill-pid5140,measured,,25,,
+The Garden Hill B,way/880291494,,29,,https://muaban.net/du-an/ha-noi/the-garden-hill-pid5140,measured,,29,,
+Tòa nhà Sông Đà,way/863036068,,27,,https://daibieunhandan.vn/savills-viet-nam-tro-thanh-don-vi-quan-ly-van-hanh-toa-nha-song-da-10408338.html,measured,,27,,"hai tháp A, B 27 tầng và khối C 5 tầng (OSM ghi khối thấp 7 tầng)"
+Chung cư The Sun,way/841154670,,35,,https://thuviennhadat.vn/du-an-bat-dong-san/the-sun-me-tri-243.html,measured,,36,,OSM ghi 36
+Mandarin A,way/783626459,,24,2013,https://thuviennhadat.vn/bat-dong-san/mat-bang-mandarin-garden-hoang-minh-giam-chi-tiet-nhat-26299.html,measured,,24,,
+Mandarin B,way/846122920,,29,2013,https://thuviennhadat.vn/bat-dong-san/mat-bang-mandarin-garden-hoang-minh-giam-chi-tiet-nhat-26299.html,measured,,29,,"B1 26, B2 29, B3 27 tầng; khớp OSM"
+Mandarin C,way/846122924,,29,2013,https://thuviennhadat.vn/bat-dong-san/mat-bang-mandarin-garden-hoang-minh-giam-chi-tiet-nhat-26299.html,measured,,29,,"C1 27, C2 29, C3 26 tầng; khớp OSM"
+Mandarin D,way/846122928,,25,2013,https://thuviennhadat.vn/bat-dong-san/mat-bang-mandarin-garden-hoang-minh-giam-chi-tiet-nhat-26299.html,measured,,25,,"D1 25, D2 20 tầng; khớp OSM"
+Licogi 13 Tower,way/849686746,,27,,https://en.pmcweb.vn/project/licogi-13-tower/,measured,,27,,
+Việt Đức Complex A,way/869731346,,23,,https://thuviennhadat.vn/bat-dong-san/vi-tri-viet-duc-complex-co-gi-thuan-loi-mat-bang-can-ho-viet-duc-complex-chi-tiet-26693.html,measured,,23,,
+Việt Đức Complex B,way/869731345,,23,,https://thuviennhadat.vn/bat-dong-san/vi-tri-viet-duc-complex-co-gi-thuan-loi-mat-bang-can-ho-viet-duc-complex-chi-tiet-26693.html,measured,,23,,
+Việt Đức Complex C,way/869731347,,27,,https://thuviennhadat.vn/bat-dong-san/vi-tri-viet-duc-complex-co-gi-thuan-loi-mat-bang-can-ho-viet-duc-complex-chi-tiet-26693.html,measured,,27,,
+Việt Đức Complex D,way/869731348,,27,,https://thuviennhadat.vn/bat-dong-san/vi-tri-viet-duc-complex-co-gi-thuan-loi-mat-bang-can-ho-viet-duc-complex-chi-tiet-26693.html,measured,,27,,
+Viha Leciva Nguyễn Tuân,way/1566842491,,33,,https://thuviennhadat.vn/du-an-bat-dong-san/viha-complex-931.html,measured,,33,,"trang ghi theo tên cũ Viha Complex, 107 Nguyễn Tuân"
+Gold Tower,way/870823021,,33,,https://thuviennhadat.vn/du-an-bat-dong-san/gold-tower-300.html,measured,,33,,
+Golden Land A,way/755377853,,27,,https://vietnamfinance.vn/diem-danh-loat-cao-oc-sap-xay-tren-dat-vang-bam-tuyen-nguyen-trai--ha-noi-d139064.html,estimated,,25,floors,"báo ghi chung ""3 tòa tháp cao 27 tầng""; OSM ghi 25"
+Golden Land B,way/755377855,,27,,https://vietnamfinance.vn/diem-danh-loat-cao-oc-sap-xay-tren-dat-vang-bam-tuyen-nguyen-trai--ha-noi-d139064.html,estimated,,25,floors,như trên; OSM ghi 25
+Golden Land C,way/755377854,,27,,https://vietnamfinance.vn/diem-danh-loat-cao-oc-sap-xay-tren-dat-vang-bam-tuyen-nguyen-trai--ha-noi-d139064.html,estimated,,24,floors,như trên; OSM ghi 24
+Chung cư Five Star Garden G1 & G2,way/876213213,,33,,https://baodautu.vn/batdongsan/them-1200-can-ho-phong-cach-singapore-gia-nhap-thi-truong-d10964.html,measured,,34,,bài lúc mở bán
+Chung cư Five Star Garden G4 & G5,way/876213216,,33,,https://baodautu.vn/batdongsan/them-1200-can-ho-phong-cach-singapore-gia-nhap-thi-truong-d10964.html,measured,,34,,bài lúc mở bán
+Vicem Tower,way/850152411,135,31,2015,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,135,31,,"135 m: chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn. 31 tầng nổi, cất nóc 8/2015: vnexpress.net 4857293. Game bỏ mất vì OSM ghi building=construction"
+Apex Tower,way/845002117,100,27,,https://vietnamnet.vn/du-an-apex-tower-tram-ty-cham-tien-do-va-su-bien-tuong-vo-hinh-335675.html,measured,,29,floors,"báo ghi ""khoảng 100 m""; OSM 29 tầng. Xong phần thô, bỏ dở. Game bỏ mất vì OSM ghi building=construction"
+The Summit,way/906732057,123,35,,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,,35,,"123 m: chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn. 35 tầng nổi: danviet.vn d1445873. Game bỏ mất vì OSM ghi building=construction"
+S1,way/841154652,134,37,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,134,37,,"Vinhomes Skylake; chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn"
+S2,way/841154653,151,42,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,151,42,,"Vinhomes Skylake; chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn"
+S3,way/841154654,151,42,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,151,42,,"Vinhomes Skylake; chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn"
+C1 (D'Capitale),way/611909257,142,39,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,142,39,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn"
+C2 (D'Capitale),way/611909258,158,45,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,158,45,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn"
+C3 (D'Capitale),way/611909259,148,41,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,148,41,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn"
+C5 (D'Capitale),way/611909260,165,45,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,165,44,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn; OSM 44 tầng"
+C6 (D'Capitale),way/611909261,158,42,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,158,42,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn"
+C7 (D'Capitale),way/611909262,158,42,2019,https://vi.wikipedia.org/wiki/Danh_sách_tòa_nhà_cao_nhất_Hà_Nội,estimated,158,42,,"chỉ có vi.wikipedia, trang tự gắn nhãn thiếu nguồn"

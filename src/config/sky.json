@@ -1,0 +1,30 @@
+{
+  "_note": "Bầu trời và thời tiết. dayMinutes: một ngày trong game dài mấy phút thật; nightSpeed: đêm trôi nhanh gấp mấy lần ngày; hold: mỗi kiểu thời tiết giữ mấy giây; blend: chuyển sang kiểu mới trong mấy giây.",
+  "dayMinutes": 8, "nightSpeed": 1.6, "startHour": 10, "hold": 45, "blend": 7, "rushSeconds": 3,
+  "order": ["clear", "cloudy", "rain", "clear", "storm", "cloudy", "fog"],
+  "phases": {
+    "dawn": { "name": "Bình minh", "hour": 6.35 },
+    "day": { "name": "Ban ngày", "hour": 11 },
+    "dusk": { "name": "Hoàng hôn", "hour": 17.55 },
+    "night": { "name": "Ban đêm", "hour": 21 }
+  },
+  "light": [
+    { "up": -0.3, "high": "#101b42", "haze": "#363a55", "low": "#191b24", "sun": "#8fa8e0", "power": 0.6, "hemiSky": "#6a7fb8", "hemiGround": "#6a5a48", "hemi": 1.0, "env": 0.9, "exposure": 1.25, "stars": 1 },
+    { "up": -0.12, "high": "#152450", "haze": "#4c4a68", "low": "#1c1f2a", "sun": "#8fa8e0", "power": 0.2, "hemiSky": "#7383b8", "hemiGround": "#6a5a50", "hemi": 0.9, "env": 0.8, "exposure": 1.15, "stars": 0.5 },
+    { "up": 0.0, "high": "#3d5a92", "haze": "#e08d63", "low": "#5a5050", "sun": "#ff7a3a", "power": 0, "hemiSky": "#a694b4", "hemiGround": "#7a6252", "hemi": 0.65, "env": 0.6, "exposure": 1.0, "stars": 0 },
+    { "up": 0.1, "high": "#4a78b4", "haze": "#ecb285", "low": "#766b62", "sun": "#ff9c55", "power": 2.4, "hemiSky": "#c8c0cc", "hemiGround": "#8a7565", "hemi": 0.65, "env": 0.58, "exposure": 0.97, "stars": 0 },
+    { "up": 0.35, "high": "#3f7cc0", "haze": "#c4d0d8", "low": "#7f7f78", "sun": "#ffe2ba", "power": 3.2, "hemiSky": "#dfe6ee", "hemiGround": "#8d8a82", "hemi": 0.7, "env": 0.55, "exposure": 0.95, "stars": 0 },
+    { "up": 0.6, "high": "#3a78c0", "haze": "#b4cbdd", "low": "#7f827f", "sun": "#fff1dc", "power": 3.2, "hemiSky": "#dfe9f2", "hemiGround": "#8d8a82", "hemi": 0.7, "env": 0.55, "exposure": 0.95, "stars": 0 }
+  ],
+  "weather": {
+    "clear": { "name": "Trời nắng", "cover": 0.3, "grey": 0, "shine": 1, "fill": 1, "near": 260, "far": 2600, "rain": 0, "wet": 0, "storm": 0, "gloom": 0, "wind": 1 },
+    "cloudy": { "name": "Nhiều mây", "cover": 0.8, "grey": 0.65, "shine": 0.3, "fill": 1.05, "near": 200, "far": 2100, "rain": 0, "wet": 0, "storm": 0, "gloom": 0.15, "wind": 1.6 },
+    "rain": { "name": "Mưa", "cover": 0.96, "grey": 0.9, "shine": 0.08, "fill": 0.82, "near": 60, "far": 1100, "rain": 0.6, "wet": 1, "storm": 0, "gloom": 0.55, "wind": 2 },
+    "storm": { "name": "Giông bão", "cover": 1, "grey": 1, "shine": 0.02, "fill": 0.68, "near": 25, "far": 760, "rain": 1, "wet": 1, "storm": 1, "gloom": 1, "wind": 4 },
+    "fog": { "name": "Sương mù", "cover": 0.7, "grey": 0.75, "shine": 0.22, "fill": 1, "near": 5, "far": 330, "rain": 0, "wet": 0.25, "storm": 0, "gloom": 0.6, "wind": 0.5 }
+  },
+  "lamps": { "on": 0.12, "full": 0.02, "pool": 1, "point": 70, "beam": 1500, "windows": 0.42 },
+  "rain": { "drops": 8000, "box": [44, 24, 44], "fall": 15, "width": 0.011, "length": 0.03 },
+  "wet": { "roughness": 0.24, "dark": 0.42 },
+  "envEvery": 0.6
+}

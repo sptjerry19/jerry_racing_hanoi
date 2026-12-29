@@ -1,0 +1,51 @@
+{
+  "note": "Mặt phẳng của game là mét địa phương, không phải lưới UTM. Z0 là mốc cục bộ, chưa nối với cao độ quốc gia.",
+  "source": "OpenStreetMap, bản 2026-12-28, ODbL 1.0",
+  "game": {
+    "axes": "x đông, z nam, y lên; mét",
+    "lat0": 21.0169,
+    "lon0": 105.7838,
+    "metresPerDegreeLat": 110717.2352,
+    "metresPerDegreeLon": 103958.691,
+    "x": "(lon - lon0) * metresPerDegreeLon",
+    "z": "-(lat - lat0) * metresPerDegreeLat"
+  },
+  "station0": {
+    "where": "Phạm Hùng x Mễ Trì - Dương Đình Nghệ",
+    "s": 1615.0,
+    "crossings": {
+      "592761913": 1601.86,
+      "592761909": 1628.13
+    },
+    "x": -162.94,
+    "z": -82.15,
+    "lat": 21.017642,
+    "lon": 105.7822326,
+    "increasing": "từ Mai Dịch về Trung Hòa; lý trình của kế hoạch = s - station0.s"
+  },
+  "epsg32648": {
+    "E0": 581288.84,
+    "N0": 2324299.15,
+    "scale": 0.99970523,
+    "rotationDeg": 0.28563,
+    "a": [
+      0.9996928115,
+      0.0049837754
+    ],
+    "b": [
+      581452.163,
+      2324217.837
+    ],
+    "use": "E + iN = a * (x - i z) + b, fitted on the centre line of s 0..6180; elsewhere convert through lat, lon",
+    "worstFit": 0.181,
+    "worstFitWholeRoad": 4.34,
+    "worstIfIgnored": 22.97
+  },
+  "z0": {
+    "local": true,
+    "y": 0,
+    "meaning": "mặt đường mặt đất của game",
+    "nationalHeight": null,
+    "confidence": "unknown"
+  }
+}

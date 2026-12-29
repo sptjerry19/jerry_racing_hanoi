@@ -1,0 +1,15 @@
+{
+  "_note": "Phần của nút giao mà OpenStreetMap không có. Nguồn từng giá trị: data/register/road.csv. s là lý trình của game (m), side 1 là chiều Mai Dịch - Nguyễn Trãi.",
+  "signals": [-4172, -1665, -653, 271, 1615, 3296, 3400, 4128, 4158, 5213, 5274, 6925, 8513, 9021, 9559, 10463, 13257],
+  "stop": { "before": 2.5, "group": 60 },
+  "underpasses": {
+    "Hầm chui Trung Hòa": { "width": 12, "open": 143, "depth": 6.4 },
+    "Hầm chui Lê Văn Lương": { "width": 7.75, "open": 140, "depth": 6.4 },
+    "Hầm chui Thanh Xuân": { "width": 8.5, "open": 170, "depth": 6.4 }
+  },
+  "through": [{ "side": 1, "ramp": 2719, "text": "Cầu Thanh Trì" }],
+  "deckLamps": { "from": 1500, "spacing": 45, "height": 10 },
+  "roadLamps": { "height": 9 },
+  "speed": { "deck": 80, "ramp": 60, "ground": 60 },
+  "groundDash": [3, 6], "deckDash": [6, 9]
+}

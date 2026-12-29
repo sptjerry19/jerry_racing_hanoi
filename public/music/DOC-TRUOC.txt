@@ -1,0 +1,5 @@
+Bỏ file nhạc vào thư mục này: mp3, m4a, aac, ogg, opus, wav, flac.
+Game tự đọc danh sách, không cần sửa mã. Tên bài lấy từ tên file, ví dụ "01 - Hà Nội đêm.mp3" hiện là "Hà Nội đêm".
+Khi chạy "npm run dev", bài mới hiện ra sau khi mở lại mục Nhạc hoặc hết bài đang phát.
+Với bản build: chạy lại "npm run build", hoặc bỏ thẳng file vào dist/music rồi "npm run preview".
+Chỉ đưa lên mạng những bài bạn có quyền dùng.

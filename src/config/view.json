@@ -1,0 +1,19 @@
+{
+  "_note": "Tải bản đồ theo đoạn, mức chi tiết và chất lượng hình. Đơn vị mét, giây, mili giây. tools/map/tiles.py đọc phần \"tiles\".",
+  "tiles": { "length": 100, "tall": 34, "roofs": 200 },
+  "load": {
+    "ahead": 300, "behind": 150, "aheadMost": 650, "spare": 1.5,
+    "hold": 60, "parallel": 4, "timeout": 8, "retry": [0.4, 1, 2, 4, 8],
+    "firstWait": 9, "arriveWait": 4
+  },
+  "landmarks": { "near": 520, "hold": 90, "keep": 250 },
+  "build": { "playing": 3.5, "loading": 24 },
+  "mouse": { "turn": 0.0026, "lift": 0.002, "spike": 260 },
+  "camera": { "clear": 0.8, "back": 4, "filmBack": 7, "filmNudge": 0.12 },
+  "quality": {
+    "low": { "name": "Thấp", "pixelRatio": 0.8, "shadow": 1024, "blocks": 450, "mass": 1100, "landmarks": 0.6, "traffic": 320 },
+    "medium": { "name": "Vừa", "pixelRatio": 1, "shadow": 2048, "blocks": 800, "mass": 1600, "landmarks": 1, "traffic": 480 },
+    "high": { "name": "Cao", "pixelRatio": 1.5, "shadow": 2048, "blocks": 1200, "mass": 2400, "landmarks": 1.4, "traffic": 700 }
+  },
+  "auto": { "frames": 10, "budget": 10, "slow": 21, "patience": 5 }
+}

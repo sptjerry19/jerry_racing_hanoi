@@ -1,0 +1,21 @@
+{
+  "_note": "Số chỉnh theo cảm giác lái, KHÔNG phải thông số của hãng.",
+  "porsche": {
+    "name": "Porsche 911 GTS", "model": "models/porsche.glb",
+    "mass": 1600, "inertia": 2350, "frontAxle": 1.55, "rearAxle": 1.03, "cgHeight": 0.46,
+    "halfLength": 2.27, "halfWidth": 0.94, "wheelRadius": 0.36,
+    "gripFront": 1.18, "gripRear": 1.3, "stiffFront": 17, "stiffRear": 23, "downforce": 0.45, "dragArea": 0.62,
+    "peakTorque": 640, "peakPower": 398000, "idle": 900, "redline": 7500, "frontDrive": 0,
+    "gears": [3.9, 2.55, 1.85, 1.42, 1.13, 0.93, 0.78], "final": 3.5,
+    "engineVoice": 3
+  },
+  "lamborghini": {
+    "name": "Lamborghini Nero", "model": "models/lamborghini.glb",
+    "mass": 1680, "inertia": 2600, "frontAxle": 1.53, "rearAxle": 1.19, "cgHeight": 0.43,
+    "halfLength": 2.47, "halfWidth": 1.01, "wheelRadius": 0.37,
+    "gripFront": 1.24, "gripRear": 1.36, "stiffFront": 18, "stiffRear": 24, "downforce": 0.7, "dragArea": 0.8,
+    "peakTorque": 740, "peakPower": 566000, "idle": 1000, "redline": 8600, "frontDrive": 0.35,
+    "gears": [3.6, 2.45, 1.85, 1.46, 1.2, 1.0, 0.84], "final": 3.7,
+    "engineVoice": 6
+  }
+}

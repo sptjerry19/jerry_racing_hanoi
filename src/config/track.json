@@ -1,0 +1,37 @@
+{
+  "_note": "Tim đường, dốc dẫn, chỗ mở và tên phố lấy từ route.json (OpenStreetMap). Mặt cắt cầu 24 m = 2 x 10,75 m (2 làn 3,75 + làn khẩn cấp 2,5 + dải an toàn 0,75) và nhịp 37,5 m lấy từ báo, xem data/register/road.csv. Cao độ, bề rộng đường dưới và dải giữa là ước lượng của game. Đoạn kéo dài (s ngoài 0..6180): cao độ cầu là ước lượng, mặt nước và đường dưới lấy từ OpenStreetMap, xem các dòng road-* trong sổ nguồn. Đơn vị mét.",
+  "deck": {
+    "halfWidth": 11.5, "rail": 0.5, "thickness": 1.9, "barrier": 1.0, "fill": 3.2,
+    "heights": [[-9220, 0], [-8520, 20], [-6600, 20], [-5990, 0], [-5750, 0], [-5340, 12], [-1580, 12], [-1165, 0], [-878, 0], [-660, 6.5], [-520, 6.5], [-303, 0], [13, 0], [380, 8], [2500, 8], [3000, 10.5], [3600, 10.5], [4000, 8.5], [9900, 8.5], [10300, 10.5], [10900, 10.5], [11180, 8.5], [11280, 8.5], [11580, 0], [13030, 0], [13247, 7], [13303, 7], [13520, 0], [15870, 0], [16100, 6.5], [16134, 6.5], [16360, 0], [16672, 0], [17300, 17], [19060, 17], [19760, 0]],
+    "medianHalf": 0.75, "medianMargin": 16, "openFrom": -12, "laneOffsets": [3.125, 6.875], "lines": [1.25, 5, 8.75]
+  },
+  "roads": [[-5920, 16060]],
+  "sections": [
+    {"s0": -9220, "s1": -8340, "kind": "bridge", "name": "Cầu Thăng Long"},
+    {"s0": -8340, "s1": -7890, "kind": "bridge", "name": "Cầu Thăng Long", "look": "truss"},
+    {"s0": -7890, "s1": -7120, "kind": "river", "name": "Cầu Thăng Long", "look": "truss"},
+    {"s0": -7120, "s1": -6660, "kind": "bridge", "name": "Cầu Thăng Long", "look": "truss"},
+    {"s0": -6660, "s1": -5990, "kind": "bridge", "name": "Cầu Thăng Long"},
+    {"s0": -5990, "s1": -5750, "kind": "grade", "name": "Đường Phạm Văn Đồng"},
+    {"s0": -5750, "s1": -1165, "kind": "viaduct", "name": "Đường trên cao Phạm Văn Đồng"},
+    {"s0": -1165, "s1": -878, "kind": "grade", "name": "Đường Phạm Văn Đồng"},
+    {"s0": -878, "s1": -303, "kind": "flyover", "name": "Cầu vượt Mai Dịch"},
+    {"s0": -303, "s1": 13, "kind": "grade", "name": "Mai Dịch"},
+    {"s0": 13, "s1": 11580, "kind": "viaduct", "name": "Đường trên cao Vành đai 3"},
+    {"s0": 11580, "s1": 13030, "kind": "grade", "name": "Đường Vành đai 3"},
+    {"s0": 13030, "s1": 13520, "kind": "flyover", "name": "Đường trên cao Vành đai 3"},
+    {"s0": 13520, "s1": 15870, "kind": "grade", "name": "Đường Vành đai 3"},
+    {"s0": 15870, "s1": 16360, "kind": "flyover", "name": "Cầu Lĩnh Nam"},
+    {"s0": 16360, "s1": 16672, "kind": "grade", "name": "Đường Vành đai 3"},
+    {"s0": 16672, "s1": 17885, "kind": "bridge", "name": "Cầu Thanh Trì"},
+    {"s0": 17885, "s1": 18345, "kind": "river", "name": "Cầu Thanh Trì"},
+    {"s0": 18345, "s1": 19760, "kind": "bridge", "name": "Cầu Thanh Trì"}
+  ],
+  "water": [[-7890, -7120], [17885, 18345]],
+  "turnaround": { "radius": 26, "atGrade": -38 },
+  "ramp": { "width": 7, "wide": 8, "taper": 40, "gap": 90, "wallInset": 0.25 },
+  "ground": { "halfWidth": 34, "overrun": 70, "roadOuter": 30, "laneOffsets": [21.25, 24.75, 28.25] },
+  "median": { "half": 15.4, "pocketHalf": 11.75, "pocket": 70, "taper": 30, "merge": 90, "height": 0.9 },
+  "poles": { "spacing": 38, "offset": 30.7, "radius": 0.12 },
+  "piers": { "spacing": 37.5, "longest": 45, "anchor": 1522, "joint": 5, "clear": 1.7, "across": 1.75, "radius": 1.25 }
+}

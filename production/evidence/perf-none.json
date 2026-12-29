@@ -1,0 +1,66 @@
+{
+ "quality": "high",
+ "sky": "clear,15.5",
+ "traffic": "none",
+ "target": "95% of frames within 16.7 ms",
+ "mode": "1 x 12 s",
+ "scenes": {
+  "lamborghini": {
+   "drives": [
+    {
+     "road": "deck",
+     "kmh": 200,
+     "metres": 772,
+     "frames": 2141,
+     "p50": 5.6,
+     "p95": 5.7,
+     "p99": 5.7,
+     "worst": 16.8,
+     "onTimePercent": 100,
+     "scriptP95": 5,
+     "scriptWorst": 10.3,
+     "longestJob": 3.1,
+     "calls": 514,
+     "triangles": 1052260,
+     "heapMB": 129,
+     "geometries": 438,
+     "textures": 216,
+     "tiles": {
+      "shown": 6,
+      "delayMedian": 0.01,
+      "delayWorst": 0.03,
+      "errors": 0,
+      "failures": [],
+      "late": 0
+     }
+    }
+   ],
+   "wholeFrameMs": {
+    "Keangnam": 5.4,
+    "Trung Hòa": 4.5,
+    "phố nhà ống": 3.6
+   }
+  }
+ },
+ "problems": [],
+ "coldLoad": {
+  "local": {
+   "playableSeconds": 4.72,
+   "kilobytes": 4823,
+   "tilesStanding": [
+    5,
+    5
+   ]
+  },
+  "20 Mbit/s, 40 ms": {
+   "playableSeconds": 2.74,
+   "kilobytes": 4829,
+   "tilesStanding": [
+    5,
+    5
+   ]
+  }
+ },
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "tookSeconds": 119
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vành đai 3 Racing</title>
+  <link rel="icon" href="data:," />
+  <style>
+    #loading { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 14px; background: #1b2730; color: #fff; font: 18px "Segoe UI", system-ui, sans-serif; }
+    #loading[hidden] { display: none; } #loading h1 { margin: 0; font-size: 44px; } #loading p { margin: 0; } #loading progress { width: 320px; height: 8px; accent-color: #ff5a1f; }
+    #loading.travel { background: #1b2730d9; } #loading.travel h1, #loading.travel progress { display: none; } #loading.travel p { font-size: 26px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="loading" role="status">
+    <h1>Vành đai 3</h1>
+    <p>Đang mở game…</p>
+    <progress max="1" value="0.02" aria-label="Tiến độ tải"></progress>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

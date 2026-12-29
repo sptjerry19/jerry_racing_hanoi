@@ -1,0 +1,21 @@
+{
+ "start": {
+  "models": [
+   "xe-may-cho-doi.glb",
+   "xe-sedan.glb",
+   "porsche.glb",
+   "xe-16-cho.glb",
+   "xe-may.glb",
+   "xe-suv.glb",
+   "lamborghini.glb"
+  ],
+  "count": 2349,
+  "longestFrameAsTheyCome": 56
+ },
+ "somebody can be hit": "ok",
+ "sightseeing touches nobody": "ok",
+ "a model of any size and name is taken": "ok",
+ "a broken file is named and passed over": "ok",
+ "ten at most, by chance": "ok",
+ "problems": []
+}

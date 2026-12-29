@@ -1,0 +1,268 @@
+{
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "porsche": {
+  "accelerated": {
+   "kmh": 74,
+   "d": 6.46,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": -0.01
+  },
+  "afterLeftTap": {
+   "kmh": 117,
+   "d": 5.37,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": 0
+  },
+  "cameraTurned": {
+   "kmh": 130,
+   "d": 5.43,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": -1.07
+  },
+  "cameraBack": {
+   "kmh": 197,
+   "d": 5.78,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": -0.12
+  },
+  "sightseeing": {
+   "kmh": 50,
+   "d": 6.87,
+   "impact": 0,
+   "cruising": true,
+   "pilot": "tour",
+   "circling": 0
+  },
+  "tookTheWheel": {
+   "kmh": 50,
+   "d": 6.87,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": 0
+  },
+  "deck": {
+   "frames": 490,
+   "medianMs": 11.1,
+   "p95Ms": 16.7,
+   "p99Ms": 16.8,
+   "worstMs": 27.8,
+   "calls": 532,
+   "triangles": 1211098,
+   "metres": 306,
+   "stillPiloted": true
+  },
+  "ground": {
+   "frames": 579,
+   "medianMs": 11,
+   "p95Ms": 11.2,
+   "p99Ms": 16.7,
+   "worstMs": 16.8,
+   "calls": 538,
+   "triangles": 1189161,
+   "metres": 305,
+   "stillPiloted": true
+  }
+ },
+ "lamborghini": {
+  "accelerated": {
+   "kmh": 92,
+   "d": 6.44,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": -0.01
+  },
+  "afterLeftTap": {
+   "kmh": 139,
+   "d": 5.94,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": -0.01
+  },
+  "cameraTurned": {
+   "kmh": 153,
+   "d": 6.01,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": -1.06
+  },
+  "cameraBack": {
+   "kmh": 223,
+   "d": 6.29,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": -0.19
+  },
+  "sightseeing": {
+   "kmh": 50,
+   "d": 6.86,
+   "impact": 0,
+   "cruising": true,
+   "pilot": "tour",
+   "circling": 0
+  },
+  "tookTheWheel": {
+   "kmh": 50,
+   "d": 6.87,
+   "impact": 0,
+   "cruising": false,
+   "pilot": null,
+   "circling": 0
+  },
+  "deck": {
+   "frames": 273,
+   "medianMs": 16.7,
+   "p95Ms": 33.3,
+   "p99Ms": 49.9,
+   "worstMs": 66.7,
+   "calls": 524,
+   "triangles": 1176338,
+   "metres": 306,
+   "stillPiloted": true
+  },
+  "ground": {
+   "frames": 277,
+   "medianMs": 16.7,
+   "p95Ms": 33.5,
+   "p99Ms": 44.5,
+   "worstMs": 66.5,
+   "calls": 532,
+   "triangles": 1135306,
+   "metres": 308,
+   "stillPiloted": true
+  }
+ },
+ "mechanics": {
+  "playableWhileTilesFail": {
+   "s": 60,
+   "d": 6.9,
+   "level": "deck",
+   "dir": 1,
+   "kmh": 0,
+   "car": "Porsche 911 GTS",
+   "quality": "high",
+   "menu": false,
+   "tiles": "5/5"
+  },
+  "tilesAfterRetries": {
+   "s": 60,
+   "d": 6.9,
+   "level": "deck",
+   "dir": 1,
+   "kmh": 0,
+   "car": "Porsche 911 GTS",
+   "quality": "high",
+   "menu": false,
+   "tiles": "5/5",
+   "errors": 62
+  },
+  "startByKeyboard": {
+   "s": 595,
+   "d": -24.8,
+   "level": "ground",
+   "dir": -1,
+   "kmh": 0,
+   "car": "Porsche 911 GTS",
+   "quality": "high",
+   "menu": false,
+   "tiles": "6/6"
+  },
+  "levelUp": {
+   "s": 595,
+   "d": -6.9,
+   "level": "deck",
+   "dir": -1,
+   "kmh": 0,
+   "car": "Porsche 911 GTS",
+   "quality": "high",
+   "menu": false,
+   "tiles": "6/6"
+  },
+  "reset": {
+   "s": 595,
+   "d": -6.9,
+   "level": "deck",
+   "dir": -1,
+   "kmh": 0,
+   "car": "Porsche 911 GTS",
+   "quality": "high",
+   "menu": false,
+   "tiles": "6/6"
+  },
+  "swapMoving": [
+   {
+    "s": 560,
+    "d": -6.9,
+    "level": "deck",
+    "dir": -1,
+    "kmh": 87,
+    "car": "Porsche 911 GTS",
+    "quality": "high",
+    "menu": false,
+    "tiles": "6/6"
+   },
+   {
+    "s": 557,
+    "d": -6.9,
+    "level": "deck",
+    "dir": -1,
+    "kmh": 91,
+    "car": "Lamborghini Nero",
+    "quality": "high",
+    "menu": false,
+    "tiles": "7/7"
+   }
+  ],
+  "hiddenTab": {
+   "movedWhileHidden": 0,
+   "movedAfter": -18
+  },
+  "startByGamepad": {
+   "s": 5473,
+   "d": -6.9,
+   "level": "deck",
+   "dir": -1,
+   "kmh": 0,
+   "car": "Lamborghini Nero",
+   "quality": "high",
+   "menu": false,
+   "tiles": "6/6"
+  },
+  "qualityKey": {
+   "s": 5473,
+   "d": -6.9,
+   "level": "deck",
+   "dir": -1,
+   "kmh": 0,
+   "car": "Lamborghini Nero",
+   "quality": "low",
+   "menu": false,
+   "tiles": "6/6",
+   "kept": "low"
+  },
+  "sightseeingBelow": {
+   "s": 3525,
+   "d": 24.7,
+   "level": "ground",
+   "dir": 1,
+   "kmh": 49,
+   "car": "Lamborghini Nero",
+   "quality": "low",
+   "menu": false,
+   "tiles": "6/6"
+  }
+ },
+ "problems": []
+}

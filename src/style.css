@@ -1,0 +1,59 @@
+:root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #c3ccd3; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: default; touch-action: none; }
+#hud { position: fixed; inset: 0; pointer-events: none; color: #fff; text-shadow: 0 1px 3px #0009; }
+.info { position: absolute; top: 16px; left: 16px; display: grid; gap: 2px; padding: 8px 14px 10px; border-radius: 8px; background: #0b0f13a6; text-shadow: none; font-size: 16px; }
+.info b { font-size: 20px; }
+.info i { font-style: normal; } .info .small { font-size: 13px; opacity: .85; }
+.sightseeing .dial { opacity: 0; }
+button { font: 600 15px "Segoe UI", system-ui, sans-serif; border: 0; border-radius: 6px; padding: 9px 14px; cursor: pointer; pointer-events: auto; background: #f2f5f6; color: #14202a; }
+button:hover { background: #fff; } button:focus-visible { outline: 3px solid #ffb48f; outline-offset: 2px; }
+button.main { background: #ff5a1f; color: #160700; } button[hidden] { display: none; }
+.enter { position: absolute; left: 24px; bottom: 22px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 420px; } kbd { font: inherit; opacity: .6; margin-left: 4px; }
+.enter button { background: #0b0f13a6; color: #fff; } .enter button:hover { background: #0b0f13; }
+.song { flex-basis: 100%; display: flex; align-items: center; gap: 4px; margin: 0; font-size: 15px; } .song[hidden] { display: none; } .song button { padding: 6px 10px; } .song span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.covered > :not(.toast) { display: none; }
+.cruise { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 12px 16px; border-radius: 8px; background: #0b0f13cc; text-shadow: none; text-align: center; }
+.cruise[hidden] { display: none; } .cruise p { margin: 0 0 10px; font-size: 15px; } .cruise span { color: #ffd98a; }
+.cruise div { display: flex; gap: 8px; align-items: center; justify-content: center; } .cruise output { min-width: 72px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; color: #fff; font: 13px "Segoe UI", system-ui, sans-serif; }
+#labels div { position: absolute; left: 0; top: 0; display: grid; justify-items: center; padding: 3px 9px 4px; border-radius: 5px; background: #0f1a24c7; white-space: nowrap; }
+#labels div[hidden] { display: none; } #labels div::after { content: ""; position: absolute; top: 100%; width: 2px; height: 14px; background: #0f1a24c7; }
+#labels b { font-weight: 600; font-size: 14px; } #labels span { font-size: 11px; color: #c9d5dd; }
+.map { position: absolute; top: 16px; right: 20px; width: 90px; height: 180px; border-radius: 8px; background: #0b0f1380; }
+.dial { position: absolute; right: 28px; bottom: 22px; display: grid; grid-template-columns: auto auto; align-items: baseline; justify-content: end; column-gap: 8px; font-variant-numeric: tabular-nums; }
+.dial strong { grid-row: 2; grid-column: 1; font-size: 76px; line-height: 1; text-align: right; min-width: 3ch; }
+.dial small { grid-row: 2; font-size: 18px; }
+.dial span { grid-row: 1; grid-column: 2; font-size: 26px; font-weight: 700; }
+.rpm { grid-row: 1; grid-column: 1; align-self: center; height: 8px; background: #0b0f13a0; border-radius: 4px; overflow: hidden; }
+.rpm i { display: block; height: 100%; background: #fff; transform-origin: left; }
+.rpm i.hot { background: #ff5a1f; }
+.toast { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); padding: 8px 16px; border-radius: 6px; background: #0b0f13c0; font-size: 18px; opacity: 0; transition: opacity .2s; }
+.toast.on { opacity: 1; }
+#menu { position: fixed; inset: 0 auto 0 0; width: 480px; max-width: 100vw; box-sizing: border-box; display: flex; flex-direction: column; padding: 26px 30px 24px; background: #0b0f13e0; color: #fff; }
+#menu[hidden], #menu [hidden] { display: none; }
+/* The title is a sign of the road itself: white on blue with a white line round it, in the letters of road signs. */
+#menu header { flex: none; display: grid; gap: 2px; margin-bottom: 20px; padding: 14px 20px 13px; border-radius: 10px; background: #0a4da3; box-shadow: inset 0 0 0 4px #0a4da3, inset 0 0 0 7px #fff; }
+#menu header strong { font: 700 44px/1.18 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; letter-spacing: .01em; } #menu header span { font-size: 16px; }
+#menu nav { flex: none; display: flex; margin-bottom: 6px; border-bottom: 1px solid #ffffff2e; }
+#menu nav button { flex: 1 1 auto; padding: 10px 6px; border-radius: 0; background: none; color: #b8c2c9; box-shadow: none; } #menu nav button:hover { color: #fff; }
+#menu nav [aria-selected="true"] { color: #fff; box-shadow: inset 0 -3px #ff5a1f; }
+#menu .panels { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -8px; padding: 0 8px 12px; scrollbar-width: thin; scrollbar-color: #4a5761 transparent; }
+#menu h2 { margin: 16px 0 8px; font-size: 15px; font-weight: 600; color: #b8c2c9; } #menu p { margin: 14px 0; font-size: 14px; line-height: 1.5; color: #b8c2c9; } #menu a { color: #ffd98a; }
+#menu .row { display: flex; gap: 8px; margin-bottom: 8px; } #menu .row button { flex: 1; } #menu .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#menu .panels button { background: #2b363f; color: #dfe6ea; } #menu .panels button:not([aria-pressed="true"], .main):hover { background: #394751; }
+#menu .panels [aria-pressed="true"] { background: #ffd98a; color: #2a1d00; } #menu .panels button:disabled { opacity: .45; cursor: default; }
+/* The starts hang on the line of the road, in the order in which they come along it. */
+#menu .places { position: relative; display: grid; gap: 2px; } #menu .places::before { content: ""; position: absolute; left: 13px; top: 18px; bottom: 18px; width: 4px; border-radius: 2px; background: #5b6a75; }
+#menu .places button { position: relative; display: flex; justify-content: space-between; align-items: baseline; padding: 8px 12px 8px 38px; text-align: left; background: none; }
+#menu .places button::before { content: ""; position: absolute; left: 8px; top: 50%; width: 8px; height: 8px; margin-top: -7px; border: 3px solid #5b6a75; border-radius: 50%; background: #0b0f13; }
+#menu .places button:not([aria-pressed="true"]):hover { background: #2b363f; } #menu .places small { font-weight: 400; font-variant-numeric: tabular-nums; opacity: .7; }
+#menu .places [aria-pressed="true"] { background: #ffd98a; } #menu .places [aria-pressed="true"]::before { border-color: #ff5a1f; background: #fff; }
+#menu .slider { display: grid; grid-template-columns: 130px 1fr 48px; align-items: center; gap: 12px; padding: 7px 0; font-size: 15px; } #menu .slider output { text-align: right; font-variant-numeric: tabular-nums; } #menu input { width: 100%; accent-color: #ff5a1f; }
+#menu .player [data-now] { margin: 16px 0 12px; font-size: 18px; font-weight: 600; color: #fff; } #menu .panels .player .main { flex: 2; background: #ff5a1f; color: #160700; }
+#menu .songs { display: grid; gap: 4px; margin: 10px 0; } #menu .songs button { text-align: left; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#menu dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 16px 0 0; font-size: 14px; } #menu dt { font-weight: 600; } #menu dd { margin: 0; color: #d5dce1; }
+#menu footer { flex: none; display: flex; gap: 10px; padding-top: 16px; } #menu footer button { flex: 1; padding: 13px 14px; font-size: 17px; } #menu footer .main { flex: 1.4; }
+#menu button:focus-visible, #menu input:focus-visible { outline: 3px solid #ff8a5c; outline-offset: 2px; }
+@media (max-height: 800px) { #menu { padding-block: 14px; } #menu header { margin-bottom: 8px; padding-block: 9px; } #menu header strong { font-size: 32px; } #menu h2 { margin-top: 10px; } #menu .places button { padding-block: 5px; } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }

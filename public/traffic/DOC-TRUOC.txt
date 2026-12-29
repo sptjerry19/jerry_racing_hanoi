@@ -1,0 +1,16 @@
+Bỏ mẫu xe vào thư mục này, dạng .glb. Game tự đọc danh sách và chọn ngẫu nhiên xe từ đây để cho chạy trên đường, không cần sửa mã.
+
+Game tự lo: cỡ xe, quay đầu xe về phía trước (nhờ chiều dài xe và tên vật liệu đèn như headlight, taillight), đặt bánh xuống đường, giảm số tam giác, đổi màu sơn, bật đèn ban đêm.
+Xe mới hiện ra sau khi tải lại trang (npm run dev). Với bản build: chạy lại "npm run build", hoặc bỏ thẳng file vào dist/traffic.
+Mỗi lần mở game lấy tối đa 10 mẫu; có nhiều hơn thì bốc thăm (đổi số này ở "models" trong src/config/traffic.json).
+
+Nếu xe hiện ra chưa đúng, thêm chữ vào tên file:
+  quay180    xe chạy lùi (cũng có quay90, quay270)
+  giu-mau    giữ nguyên màu gốc, hoặc khi game sơn nhầm mảng; ví dụ taxi, xe cảnh sát
+  xe-may     mẫu là xe máy
+  bus, xe-tai  mẫu là xe dài
+Ví dụ: "taxi quay180 giu-mau.glb"
+
+File Blender (.blend): bỏ vào assets/cars rồi chạy "npm run cars", bản .glb sẽ được ghi vào đây.
+File .glb nén kiểu Draco chưa đọc được: xuất lại, tắt mục Compression. Mẫu nào không đọc được thì game báo tên và bỏ qua.
+Chỉ đưa lên mạng những mẫu xe bạn có quyền dùng.

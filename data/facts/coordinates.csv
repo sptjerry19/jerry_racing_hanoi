@@ -1,0 +1,19 @@
+name,lat,lon,precision_deg,source,taken_from,accuracy_documented,osm_id
+AON Hanoi Landmark Tower,21.0173222,105.7840528,2.8e-06,https://www.wikidata.org/wiki/Q609140,de.wikipedia,no,way/1327061631
+InterContinental Hanoi Landmark 72,21.01697,105.78422,1e-05,https://www.wikidata.org/wiki/Q12060754,Skyscanner,no,way/1327061631
+Calidas Landmark72 Royal Residence,21.017134,105.783295,1e-05,https://www.wikidata.org/wiki/Q112004559,Skyscanner,no,way/1327061631
+Bảo tàng Hà Nội,21.011,105.786,0.0001,https://www.wikidata.org/wiki/Q1835176,en.wikivoyage,no,way/208255133
+Trung tâm Hội nghị Quốc gia,21.0063889,105.7875,0.00028,https://www.wikidata.org/wiki/Q10828427,en.wikipedia,no,way/208251764
+JW Marriott Hotel Hanoi,21.00818,105.782,1e-05,https://www.wikidata.org/wiki/Q111402976,Skyscanner,no,way/406403953
+Roygent Parks Hanoi,21.00255,105.79411,1e-05,https://www.wikidata.org/wiki/Q112004528,Skyscanner,no,way/891177225
+Novotel Suites Hanoi,21.030577,105.785484,1e-05,https://www.wikidata.org/wiki/Q117325860,TravelWeekly,no,way/847053725
+Grand Plaza Hanoi Hotel,21.00836,105.79704,1e-05,https://www.wikidata.org/wiki/Q111862750,Skyscanner,no,way/846122944
+Hải quan Việt Nam,21.021295,105.789108,1e-05,https://www.wikidata.org/wiki/Q10771739,vi.wikipedia,no,way/847595207
+Cục Sở hữu trí tuệ,20.993409,105.80566,1e-05,https://www.wikidata.org/wiki/Q10752730,vi.wikipedia,no,way/947549841
+Liên hiệp các Hội KH&KT Việt Nam,21.0298099,105.7820531,1e-08,https://www.wikidata.org/wiki/Q7928553,không ghi,no,way/1228776642
+Trường THPT chuyên Hà Nội - Amsterdam,21.0068,105.7981,2.8e-06,https://www.wikidata.org/wiki/Q29712,en.wikipedia,no,way/363747811
+Trường Đại học Hà Nội,20.9897,105.7952,1e-06,https://www.wikidata.org/wiki/Q10829049,không ghi,no,way/829266414
+Bệnh viện Y học cổ truyền - Bộ Công an,20.9961975,105.7894698,0.0001,https://www.wikidata.org/wiki/Q141732761,không ghi,no,way/849686727
+Ga Vành đai 3 (tuyến 2A),20.9922222,105.8044444,0.00028,https://www.wikidata.org/wiki/Q56670504,không ghi,no,way/512285538
+Hầm chui Trung Hòa,21.005185,105.79209,1e-06,https://www.wikidata.org/wiki/Q141678840,không ghi,no,way/600520778
+Nút giao thông Trung Hòa,21.0051389,105.7923333,2.8e-05,https://www.wikidata.org/wiki/Q125817995,không ghi,no,centre-line

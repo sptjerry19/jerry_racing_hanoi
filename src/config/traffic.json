@@ -1,0 +1,24 @@
+{
+  "_note": "Xe chạy trên đường. kmh: tốc độ mỗi xe muốn đi, lấy ngẫu nhiên trong khoảng; gap: trung bình bao nhiêu mét một xe khi chọn mức Vừa; turn: bán kính quay đầu ở hai đầu tuyến; hurry: đường trước mặt trống thì đi nhanh hơn tối đa bao nhiêu phần, bắt đầu từ và đủ ở bao nhiêu mét, để xe không dồn thành đoàn dài; window: chỉ có xe trong khoảng bấy nhiêu mét về mỗi phía của người chơi, xe ra khỏi đó bị bỏ và xe mới vào từ hai đầu; far: xe cách người chơi quá bấy nhiêu mét thì tính thưa hơn 4 lần cho nhẹ máy; edge: xe bị húc văng xa nhất tới đâu, tính từ tim đường; amounts: số xe so với mức Vừa.",
+  "amounts": { "none": 0, "light": 0.5, "normal": 1, "busy": 1.6 },
+  "lanes": [
+    { "level": "deck", "d": 3.125, "turn": 8, "kind": "car", "kmh": [66, 88], "gap": 58, "edge": [2, 10.3] },
+    { "level": "deck", "d": 6.875, "turn": 14, "kind": "car", "kmh": [52, 74], "gap": 50, "edge": [2, 10.3] },
+    { "level": "ground", "d": 21.25, "turn": 0, "kind": "car", "kmh": [42, 58], "gap": 46, "edge": [20.6, 29] },
+    { "level": "ground", "d": 24.75, "turn": 0, "kind": "car", "kmh": [34, 50], "gap": 42, "edge": [20.6, 29] },
+    { "level": "ground", "d": 27.5, "turn": 0, "kind": "bike", "kmh": [32, 48], "gap": 21, "edge": [20.6, 29.4] },
+    { "level": "ground", "d": 29, "turn": 0, "kind": "bike", "kmh": [26, 40], "gap": 18, "edge": [20.6, 29.4] }
+  ],
+  "driver": { "gain": 1.5, "comfort": 2.2, "hardest": 7.5, "headway": 1.25, "headwayBike": 0.75, "standoff": 2.6, "behindPlayer": 7, "side": 2, "glide": 1.5, "hurry": [0.4, 40, 160], "wander": 0.25, "wanderBike": 0.55 },
+  "pass": { "every": 0.8, "cooldown": 7, "slower": 0.82, "front": 10, "rear": 9, "reaction": 1, "ends": 150 },
+  "crash": { "bounce": 0.15, "slide": 6.5, "spin": 3.5, "rest": 2.2, "massPerSquareMetre": 170, "bikeMass": 190 },
+  "window": 1300,
+  "far": 400,
+  "room": { "ahead": 45, "behind": 28 },
+  "models": 10,
+  "triangles": { "car": [9000, 2400, 420], "bike": [1600, 500, 130] },
+  "reach": { "near": 42, "middle": 150, "bike": 0.6, "shadow": 60 },
+  "colours": ["#eceeed", "#eceeed", "#eceeed", "#b9bdc0", "#b9bdc0", "#17191c", "#17191c", "#4d5358", "#8f1d1f", "#24406f", "#5a4632", "#b8902f", "#2f5d50"],
+  "bikes": ["#a32020", "#17191c", "#17191c", "#e4e4e0", "#6d7277", "#24406f", "#2f6f7a"],
+  "clothes": ["#2f4a63", "#7a3b36", "#5b6b52", "#c9c3b2", "#33363a", "#8a7a5c", "#6f4a78", "#3f7f86", "#b8683a"]
+}
