@@ -4,7 +4,7 @@ Tổng hợp ngày 29/12/2026 để chuẩn bị phát hành. Đây không phả
 
 ## Phải làm trước khi công khai game
 
-1. Làm rõ nguồn và giấy phép của hai mẫu xe, hoặc thay bằng mẫu khác. **Đây là chỗ chặn phát hành.**
+1. Quyết định về tên, logo và kiểu dáng Porsche, Lamborghini (mục "Hai mẫu xe"). Mẫu xe do chủ dự án tự dựng.
 2. Đưa `city.json` và `route.json` cho người chơi tải, ghi rõ ODbL (chi tiết ở dưới).
 3. Kèm giấy phép MIT của three.js và meshoptimizer. Bản build hiện tại không còn dòng nào về giấy phép này.
 4. Giữ dòng "© OpenStreetMap contributors" có liên kết ở nơi người chơi dễ thấy.
@@ -48,14 +48,14 @@ MIT yêu cầu kèm dòng bản quyền và nội dung giấy phép. Trong `vite
 
 | Tệp | Nguồn | Giấy phép |
 |---|---|---|
-| `assets/cars/Porsche-911-Carrera-GTS.blend`, `public/models/porsche.glb`, `public/traffic/porsche.glb` | Chưa rõ | Chưa rõ |
-| `assets/cars/Lamborghini-Nero.blend`, `public/models/lamborghini.glb`, `public/traffic/lamborghini.glb` | Chưa rõ | Chưa rõ |
+| `assets/cars/Porsche-911-Carrera-GTS.blend`, `public/models/porsche.glb`, `public/traffic/porsche.glb` | Chủ dự án tự dựng (xác nhận ngày 30/12/2026) | Thuộc chủ dự án; chưa chọn giấy phép cho người khác dùng lại |
+| `assets/cars/Lamborghini-Nero.blend`, `public/models/lamborghini.glb`, `public/traffic/lamborghini.glb` | Chủ dự án tự dựng (xác nhận ngày 30/12/2026) | Thuộc chủ dự án; chưa chọn giấy phép cho người khác dùng lại |
 
 Các mẫu `xe-*.glb` trong `public/traffic` do game tự vẽ bằng code, không vướng quyền của ai. Mẫu nào thêm vào thư mục này sau đó cần ghi nguồn và giấy phép vào bảng trên.
 
-Trong tệp `.blend` không thấy ghi chú tác giả hay giấy phép, cũng không có ảnh dán. Cần hỏi người đã cung cấp: ai dựng, mua hay tải ở đâu, có được sửa và phát hành trong game không.
+Trong tệp `.blend` không có ghi chú tác giả; nguồn gốc ghi theo lời chủ dự án.
 
-Có giấy phép của người dựng mẫu vẫn chưa đủ. Tên "Porsche", "911", "Lamborghini", logo và kiểu dáng xe thuộc về hãng. Nếu chưa có thỏa thuận, cách ít rủi ro hơn là đổi tên xe và bỏ logo; kiểu dáng giống xe thật vẫn là câu hỏi mở.
+Tự dựng mẫu vẫn chưa đủ để phát hành. Tên "Porsche", "911", "Lamborghini", logo và kiểu dáng xe thuộc về hãng. Nếu chưa có thỏa thuận, cách ít rủi ro hơn là đổi tên xe và bỏ logo; kiểu dáng giống xe thật vẫn là câu hỏi mở.
 
 ## Tên tòa nhà và biển hiệu
 
@@ -71,7 +71,7 @@ Chiều cao, số tầng và hiện trạng là dữ kiện lấy từ CVU, Wiki
 1. Mẫu nhà dựng tay theo đường bao của OpenStreetMap là phần riêng của game hay là dữ liệu phái sinh?
 2. Lấy nhiều con số từ danh sách của CVU có đụng quyền cơ sở dữ liệu của họ không? Hiện game chỉ dùng vài con số.
 3. Hình dáng tòa nhà hiện đại xuất hiện trong game thương mại có cần xin phép ở Việt Nam không?
-4. Hai mẫu xe: toàn bộ mục ở trên.
+4. Hai mẫu xe: tên, logo và kiểu dáng của hãng.
 
 ## Nguồn
 

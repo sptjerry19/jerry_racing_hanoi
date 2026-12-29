@@ -98,4 +98,4 @@ Trên máy này Vitest không khởi động từ Git Bash; dùng PowerShell ho�
 ## Xe
 
 File gốc nằm trong `assets/cars` (Git LFS) và không bị sửa. `npm run cars` tạo bản nhẹ trong `public/models` (để lái) và `public/traffic` (chạy trên đường) bằng Blender.
-Chưa ghi nhận nguồn và giấy phép của hai mẫu xe. Cần làm rõ, kể cả tên và logo hãng, trước khi phát hành.
+Hai mẫu xe do chủ dự án tự dựng. Tên, logo và kiểu dáng của hãng xe cần làm rõ trước khi phát hành.
