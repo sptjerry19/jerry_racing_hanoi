@@ -41,7 +41,7 @@ Chi tiết và nguồn nằm trong `data/facts/works.csv` và `data/facts/status
 
 <!-- uoc-luong: bat dau, do register.py ghi -->
 
-Sổ nguồn có 568 dòng: 112 đo được, 189 quan sát thấy, 245 suy đoán, 22 chưa rõ.
+Sổ nguồn có 571 dòng: 112 đo được, 189 quan sát thấy, 248 suy đoán, 22 chưa rõ.
 
 **data.csv**: 65 trong 121 dòng còn suy đoán hoặc chưa rõ.
 
@@ -324,7 +324,7 @@ Sổ nguồn có 568 dòng: 112 đo được, 189 quan sát thấy, 245 suy đo�
 | 11100 | cao độ nhánh (ngang cầu chính khi đi sát, rồi hạ đều xuống đất), rộng 7 m, dầm 1,2 m, trụ cách 30 m | theo luật vẽ | suy đoán | đoạn trong /d/<15,4 được đẩy ra để không đè làn xe |
 | 12316 | cao LePARC | 14,4 m | suy đoán | 2-4 tầng |
 | 12822 | cao Hateco Hoàng Mai A, B | 84 m | suy đoán | số tầng không rõ |
-| 13000 | chùa, đình, nhà thờ: tường vàng, mái ngói đỏ, số gian | dáng chung | chưa rõ | chỉ có đường bao OSM, chưa thấy ảnh (Pháp Vân, Tứ Kỳ, Sở Thượng, Hưng Phúc, Khuyến Lương) |
+| 13000 | chùa, đình, nhà thờ: tường vàng, mái ngói đỏ, số gian | dáng chung | chưa rõ | chỉ có đường bao OSM, chưa thấy ảnh (Pháp Vân, Tứ Kỳ, Sở Thượng, Hưng Phúc, Khuyến Lương); mái đao cong, hiên cột gỗ, cổng ba cửa là dáng thường gặp ở miền Bắc, không phải số đo |
 | 13800 | bến xe Yên Sở, trạm đăng kiểm, hai nhà máy nước: dáng nhà và bể | dáng chung | chưa rõ | chưa thấy ảnh; không gắn biển |
 | 14500 | cao The ONE, The TWO | 87; 101 m | suy đoán | 26, 30 tầng OSM |
 | 14760 | cao tòa A, B, C | 111; 117; 104 m | suy đoán | 33, 35, 31 tầng OSM |
@@ -333,7 +333,7 @@ Sổ nguồn có 568 dòng: 112 đo được, 189 quan sát thấy, 245 suy đo�
 | 18100 | 2 dầm hộp cao 2,6 m, vát dày tới 6 m ở trụ sông; rộng đáy 6 m | 2,6; 6 m | suy đoán |  |
 | 18100 | nhịp 50 m trên bãi, 130 m qua sông | 50; 130 m | suy đoán | không tìm được nguồn |
 
-**street.csv**: 12 trong 35 dòng còn suy đoán hoặc chưa rõ.
+**street.csv**: 15 trong 38 dòng còn suy đoán hoặc chưa rõ.
 
 | s | Hạng mục | Giá trị | Mức | Ghi chú |
 |---:|---|---|---|---|
@@ -349,5 +349,8 @@ Sổ nguồn có 568 dòng: 112 đo được, 189 quan sát thấy, 245 suy đo�
 |  | shop front pictures | 4 kinds | suy đoán | Showroom, two roller shutters, open shop with shelves; drawn in code, no real shop or name. |
 |  | pavement tree shapes | 3 shapes | suy đoán | Uneven crowns of the same kind as street-01, so that rows do not repeat. |
 |  | tin hoarding and wall colours | 4 and 3 colours | suy đoán | Galvanized, green, blue and weathered tin; the run of fence picks one. |
+|  | shapes of the plain cars, minibus and scooters |  | suy đoán | Generic shapes without a maker; the scooter's proportions follow three freely licensed photographs (docs/LICENSES.md), the cars are drawn from memory. |
+|  | balconies, window hoods, coolers and cages standing out of the fronts | 0.1 to 1 m | suy đoán | Depths in src/config/relief.json chosen by the game; which house has which is made up. |
+|  | stalls, stools, bins, shelters, lamp posts, traffic lights, meter boxes |  | suy đoán | Common shapes in Hanoi drawn from memory; no single one is a copy of a real thing. |
 
 <!-- uoc-luong: ket thuc -->

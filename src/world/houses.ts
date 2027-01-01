@@ -11,8 +11,16 @@ const PLASTER = ['#d8d2c4', '#cfcac0', '#e2dccb', '#c4c2ba', '#d9cdb4'].map(c =>
 const STEEL = new Color('#cdd3d6'), FRAME = new Color('#7b8084'), SLAB = new Color('#a9a7a0'), LINING = new Color('#e4e4dd'), LEAF = new Color('#5f7d45');
 
 /** Growing triangle lists. `u` of the texture runs across the ribs of tin; 0 is a plain surface. */
-class Pen {
+export class Pen {
   readonly position: number[] = []; readonly normal: number[] = []; readonly uv: number[] = []; readonly colour: number[] = [];
+}
+/** A pen's triangles as one mesh, of the material of all roofs. */
+export function meshOf(pen: Pen): Mesh {
+  const g = new BufferGeometry();
+  for (const [name, data, size] of [['position', pen.position, 3], ['normal', pen.normal, 3], ['uv', pen.uv, 2], ['color', pen.colour, 3]] as const) g.setAttribute(name, new Float32BufferAttribute(data, size));
+  const mesh = new Mesh(g, roofMaterial());
+  mesh.castShadow = mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
+  return mesh;
 }
 /** A house's own frame: `a` along its long side, `b` across, y up from the roof. */
 class Frame {
@@ -152,11 +160,5 @@ export function roofs(city: { buildings: number[][] }, keep: (x: number, z: numb
     let pen = pens.get(key); if (!pen) pens.set(key, pen = new Pen());
     dress(pen, b);
   }
-  return [...pens].filter(([, p]) => p.position.length).map(([key, pen]) => {
-    const g = new BufferGeometry();
-    for (const [name, data, size] of [['position', pen.position, 3], ['normal', pen.normal, 3], ['uv', pen.uv, 2], ['color', pen.colour, 3]] as const) g.setAttribute(name, new Float32BufferAttribute(data, size));
-    const mesh = new Mesh(g, roofMaterial());
-    mesh.castShadow = mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
-    return { key, mesh };
-  });
+  return [...pens].filter(([, p]) => p.position.length).map(([key, pen]) => ({ key, mesh: meshOf(pen) }));
 }

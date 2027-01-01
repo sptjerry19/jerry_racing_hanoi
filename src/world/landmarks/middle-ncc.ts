@@ -1,5 +1,5 @@
 import { glass, type Kit, type Landmark3D, matt, metal, type Ring, type Spot } from './kit';
-import { ALONG, asphalt, clad, flag, lawn, palm, paving, plot, pond, post, railing, ring, scatter, sd, slabs, strip, tile, tree, turf } from './middle-kit';
+import { ALONG, asphalt, clad, flag, hedgerow, lawn, palm, paving, plot, pond, post, type Put, railing, ring, scatter, sd, shrub, slabs, strip, tile, tree, turf } from './middle-kit';
 
 // National Convention Center (gmp, 2006). Plan: OpenStreetMap way/208251764; walls 215 x 113.5 m and the 53.25 m top are published figures;
 // the wave, its thirteen columns a side and the steps of the raised hall are read off photographs.
@@ -149,10 +149,16 @@ function forecourt(k: Kit, close: boolean): void {
   }
   for (const s of [3067, 3145]) for (const d of [273, 304, 402, 434]) { const [x, z] = sd(s, d); k.box(x, z, ALONG, 7, 4.5, 0, 3.6, glass(), '#a9c9bd', metal(), '#b8c1c1'); }
   for (const side of [1, -1]) { const [x, z] = at(-38, side * 46); flag(k, x, z, 16, 5, SIDE[0], SIDE[1], true); }
-  // Clipped trees in pots beside the steps, street trees along the ring road, palms down the avenue.
+  // Clipped trees in pots beside the steps.
   for (const [t, a] of [[-30, 39], [-18, 39], [-6, 39], [-30, -39], [-18, -39], [-6, -39], [-33, 22], [-33, -22]]) { const [x, z] = at(t, a); post(k, x, z, 0, 1, 0.9, 0.9, '#8a4a38', 6, matt()); for (let i = 0; i < 3; i++) post(k, x, z, 1.6 + i * 1.5, 2.6 + i * 1.5, 1.6 - i * 0.4, 0.5, '#3f5c35', 6, matt()); }
-  for (let i = 0; i < 24; i++) for (const d of [249.2, 455.2, 266, 437.5]) { const [x, z] = sd(2766 + i * 12.2, d); if (d < 260 || d > 450 || (i < 23 && i % 2 === 0)) tree(k, x, z, d < 260 || d > 450 ? 6 : 5, i * 13 + Math.round(d)); }
-  for (let i = 0; i < 9; i++) for (const d of [273, 308, 400, 434]) { const [x, z] = sd(3160 + i * 9, d); palm(k, x, z, 7.5, i + d); }
+}
+/** What grows on the grounds: street trees along the ring road, palms down the avenue, and the wood of the park. */
+export function nccGrown(put: Put): void {
+  parkGrown(put, 2747, 3058, 31);
+  hedgerow(put, 3067, 3156, 37.8);
+  scatter(3064, 3242, 44, 236, 8.6, 47, SOUTH_KEEP, (x, z, n) => tree(put, x, z, 7 + n % 40 / 11, n));
+  for (let i = 0; i < 24; i++) for (const d of [249.2, 455.2, 266, 437.5]) { const [x, z] = sd(2766 + i * 12.2, d); if (d < 260 || d > 450 || (i < 23 && i % 2 === 0)) tree(put, x, z, d < 260 || d > 450 ? 6 : 5, i * 13 + Math.round(d)); }
+  for (let i = 0; i < 9; i++) for (const d of [273, 308, 400, 434]) { const [x, z] = sd(3160 + i * 9, d); palm(put, x, z, 7.5, i + d); }
 }
 const SIDE = sd(1, 0).map((v, i) => (v - sd(0, 0)[i]) * 0.8 + (sd(0, 1)[i] - sd(0, 0)[i]) * 0.6) as Spot;
 
@@ -167,6 +173,8 @@ const ROADS: [number, number, number, number][] = [[2404, 3062, 103, 111], [2743
 /** Kept clear of trees: the museum with its forecourt. */
 const MUSEUM_PLOT = [plot(2474, 2618, 36, 240)];
 const SOLAR: [number, number, number, number] = [2902, 2956, 146, 204];
+/** Kept clear in the southern park: the lake, the car park and the corner cut off by the slip road. */
+const SOUTH_KEEP = [LAKES[2], plot(3050, 3168, 48, 98), ring([[3140, 30], [3260, 30], [3260, 180]])];
 /** Stretches where the park is open lawn with a few young trees, so that the convention center and the museum show from the road. */
 const VISTAS: [number, number][] = [[2440, 2650], [2800, 3000]];
 const open = (s: number): boolean => VISTAS.some(([a, b]) => s > a && s < b);
@@ -179,19 +187,27 @@ export function park(k: Kit, close: boolean, s0: number, s1: number, seed: numbe
   for (const l of lakes) k.cap(l, 0.03, pond());
   for (const [a, b, c, d] of ROADS) if (a < s1 && b > s0) { const from = Math.max(a, s0), to = Math.min(b, s1); if (b - a > 20) { k.cap(plot(from, to, c - 4, c), 0.02, paving(), '#b5654e'); k.cap(plot(from, to, d, d + 4), 0.02, paving(), '#b5654e'); } k.cap(plot(from, to, c, d), b - a > 20 ? 0.03 : 0.026, asphalt()); }
   k.cap(plot(s0, s1, 38.5, 42), 0.02, paving(), '#b5654e');
+  if (!close) return;
+  // Railings and a hedge along the road, lamps along the internal road.
+  for (const [a, b] of fenced(s0, s1)) railing(k, a, b, 37.8);
+  for (let s = s0 + 12; s < s1; s += 30) { const [x, z] = sd(s, 101.5); post(k, x, z, 0, 8, 0.12, 0.07, '#7f888c', 4); const [u, v] = sd(s, 103); k.box(u, v, ALONG, 3, 0.3, 7.9, 8.1, matt(), '#aab0b2'); }
+}
+/** Where the railing along the road stands between two stations: it leaves out the gates. */
+function fenced(s0: number, s1: number): [number, number][] {
+  const gates = [[2531, 2561], [2738, 2756], [3049, 3067]], stops = [s0, ...gates.flat().filter(g => g > s0 && g < s1), s1];
+  return stops.slice(1).map((b, i): [number, number] => [stops[i], b]).filter(([p, q]) => !gates.some(([a, b]) => p >= a && q <= b));
+}
+/** The trees, shrubs and hedges of one stretch of the park. */
+export function parkGrown(put: Put, s0: number, s1: number, seed: number): void {
   const avoid = [...LAKES, ...MUSEUM_PLOT, ...ROADS.map(([a, b, c, d]) => plot(a - 5, b + 5, c - 5, d + 5)), plot(SOLAR[0] - 4, SOLAR[1] + 4, SOLAR[2] - 4, SOLAR[3] + 4), plot(2694, 2748, 44, 97), plot(3060, 3170, 48, 98)];
-  scatter(s0 + 3, s1 - 3, 44, 236, close ? 8.6 : 11, seed, avoid, (x, z, n, d) => {
+  scatter(s0 + 3, s1 - 3, 44, 236, 8.6, seed, avoid, (x, z, n, d) => {
     const clear = open(station(x, z));
     // Trees by the road are young and low; the old wood stands further in.
-    if (!clear || n % 6 === 0) tree(k, x, z, clear ? 3.2 + n % 7 / 5 : d < 75 ? 5 + n % 40 / 24 : 7 + n % 40 / 11, n, !close || d > 95);
+    if (!clear || n % 6 === 0) tree(put, x, z, clear ? 3.2 + n % 7 / 5 : d < 75 ? 5 + n % 40 / 24 : 7 + n % 40 / 11, n);
   });
-  if (!close) return;
   // Clipped round shrubs on the open lawns, as in photographs of the grounds.
-  for (const [a, b] of VISTAS) for (let s = a + 6; s < b; s += 11) if (s > s0 && s < s1 && (s < 2524 || s > 2570)) for (const d of [58, 96]) { const [x, z] = sd(s, d); post(k, x, z, 0, 0.7, 0.7, 1.1, '#3f6234', 7, matt()); post(k, x, z, 0.7, 1.7, 1.1, 0.35, '#4a7038', 7, matt()); }
-  // Railings and a hedge along the road, lamps along the internal road.
-  const gates: [number, number][] = [[2531, 2561], [2738, 2756], [3049, 3067]], stops = [s0, ...gates.flat().filter(g => g > s0 && g < s1), s1];
-  for (let i = 0; i + 1 < stops.length; i++) if (!gates.some(([a, b]) => stops[i] >= a && stops[i + 1] <= b)) railing(k, stops[i], stops[i + 1], 37.8);
-  for (let s = s0 + 12; s < s1; s += 30) { const [x, z] = sd(s, 101.5); post(k, x, z, 0, 8, 0.12, 0.07, '#7f888c', 4); const [u, v] = sd(s, 103); k.box(u, v, ALONG, 3, 0.3, 7.9, 8.1, matt(), '#aab0b2'); }
+  for (const [a, b] of VISTAS) for (let s = a + 6; s < b; s += 11) if (s > s0 && s < s1 && (s < 2524 || s > 2570)) for (const d of [58, 96]) shrub(put, ...sd(s, d), 1.7, s + d);
+  for (const [a, b] of fenced(s0, s1)) hedgerow(put, a, b, 37.8);
 }
 /** Four slanting fields of solar panels in the wood (seen from the air in 2010 and 2026). */
 function solar(k: Kit): void {
@@ -218,8 +234,6 @@ function southPark(k: Kit, close: boolean): void {
   const land = ring([[3058, 37.5], [3158, 37.5], [3246, 150], [3246, 238], [3058, 238]]);
   k.cap(land, 0, lawn()); k.cap(LAKES[2], 0.03, pond());
   k.cap(plot(3062, 3165, 50, 96), 0.02, asphalt()); k.cap(plot(3058, 3156, 38.5, 42), 0.02, paving(), '#b5654e');
-  const keep = [LAKES[2], plot(3050, 3168, 48, 98), ring([[3140, 30], [3260, 30], [3260, 180]])];
-  scatter(3064, 3242, 44, 236, close ? 8.6 : 11, 47, keep, (x, z, n, d) => tree(k, x, z, 7 + n % 40 / 11, n, !close || d > 95));
   if (!close) return;
   railing(k, 3067, 3156, 37.8);
 }

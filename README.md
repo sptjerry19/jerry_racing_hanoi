@@ -29,6 +29,8 @@ Mở game là vào màn hình chính: chọn xe, đường, điểm xuất phát
 | R, L | Đặt lại xe, đổi tầng |
 | M, H | Tắt tiếng, bảng phím |
 
+Chuyển sang cửa sổ hay tab khác (Alt+Tab) thì game và nhạc vẫn chạy: xe đang chạy sẽ tự lái tiếp, tối đa 100 km/h, tránh xe khác, cho tới khi bạn quay lại và bấm một phím lái. Muốn dừng hẳn thì bấm Esc trước khi rời đi.
+
 Tay cầm (chưa thử trên máy thật): RT ga, LT phanh, cần phải xoay camera, A phanh tay, Y góc nhìn, B đặt lại, X đổi xe, LB thời tiết, RB bài sau, Start mở bảng chọn.
 
 ## Nhạc
@@ -42,7 +44,7 @@ Các bài hát không được đưa vào Git. Chỉ phát hành kèm game nhữ
 
 **Thêm mẫu xe:** bỏ file `.glb` vào `public/traffic` rồi tải lại trang. Game đọc danh sách trong thư mục này và chọn ngẫu nhiên (tối đa 10 mẫu mỗi lần mở), tự chỉnh cỡ, hướng, màu sơn và mức chi tiết. File `.blend` thì bỏ vào `assets/cars` rồi chạy `npm run cars`. Cách đặt tên file khi xe bị ngược hay cần giữ màu gốc: [public/traffic/DOC-TRUOC.txt](public/traffic/DOC-TRUOC.txt).
 
-Có sẵn: Porsche, Lamborghini (bản nhẹ của xe người chơi), và sedan, SUV, xe 16 chỗ, xe máy một người, xe máy chở đôi do game tự vẽ (`node tools/traffic-models.mjs`).
+Có sẵn: Porsche, Lamborghini (bản nhẹ của xe người chơi), và sedan, SUV, xe 16 chỗ, xe máy một người, xe máy chở đôi do game tự dựng bằng Blender (`node tools/traffic-models.mjs`, hình dáng ở `tools/blender/city`). Ô tô và xe máy đỗ hai bên đường dùng chung mẫu này, nằm ở `public/models/street`.
 
 ## Đang có và chưa có
 
@@ -67,8 +69,8 @@ Có sẵn: Porsche, Lamborghini (bản nhẹ của xe người chơi), và sedan
 | `src/config/cars.json` | Khối lượng, công suất, độ bám, hộp số từng xe |
 | `src/config/sky.json` | Độ dài ngày đêm, thời gian giữ mỗi kiểu thời tiết, màu trời, đèn, mưa |
 | `src/config/traffic.json` | Làn, tốc độ, mật độ xe trên đường, cách lái, màu xe, số mẫu mỗi lần mở |
-| `src/config/autopilot.json` | Tự lái ngắm cảnh: khoảng hở khi đổi làn, thời gian chờ |
-| `src/config/handling.json` | Độ nhạy lái, phanh, cân bằng điện tử, va chạm |
+| `src/config/autopilot.json` | Tự lái ngắm cảnh: khoảng hở khi đổi làn, thời gian chờ. `away`: tự lái khi người chơi sang cửa sổ khác |
+| `src/config/handling.json` | Độ nhạy lái, phanh, cân bằng điện tử, va chạm. Rẽ khi chạy nhanh: `fastGrip` (độ bám ngang gấp mấy lần, 1 là như thật) tăng dần từ `fastFrom` tới `fastTo` (m/s); `crossing` là tốc độ sang ngang tối đa khi giữ phím (m/s) |
 
 Hình và va chạm cùng sinh từ `track.json` và `route.json`, nên sửa một chỗ là khớp cả hai.
 
@@ -89,6 +91,7 @@ Dữ liệu © OpenStreetMap contributors, giấy phép ODbL 1.0. Phải giữ d
 npm test                          # tuyến, tầng, va chạm, cảm giác lái bằng phím, xe chạy trọn vòng ở 30-200 km/h
 node tools/perf.mjs               # đo khung hình ở 1920x1080 (cần build trước); --full là 3 lượt 60 giây mỗi cảnh
 npm run menu                      # màn hình chính, chuột, thời tiết, nhạc trong Chrome (cần build trước)
+npm run away                      # Alt+Tab: xe chạy tiếp khi trang bị ẩn hoặc mất focus (cần build trước)
 npm run traffic                   # xe trên đường: thả mẫu mới vào thư mục, va chạm, ngắm cảnh (cần build trước)
 npm run build && npm run drive    # mở Chrome, chụp ảnh và đo khung hình vào production/evidence
 ```
@@ -97,5 +100,5 @@ Trên máy này Vitest không khởi động từ Git Bash; dùng PowerShell ho�
 
 ## Xe
 
-File gốc nằm trong `assets/cars` (Git LFS) và không bị sửa. `npm run cars` tạo bản nhẹ trong `public/models` (để lái) và `public/traffic` (chạy trên đường) bằng Blender.
+File gốc nằm trong `assets/cars` (Git LFS) và không bị sửa. `npm run cars` tạo bản nhẹ trong `public/models` (để lái) và `public/traffic` (chạy trên đường): Blender đọc bề mặt nhìn thấy được, rồi `tools/lighten-car.mjs` giảm số tam giác. Lần đầu mất vài phút vì phải dò phần khuất; kết quả dò được giữ ở `.work/cars`.
 Hai mẫu xe do chủ dự án tự dựng. Tên, logo và kiểu dáng của hãng xe cần làm rõ trước khi phát hành.

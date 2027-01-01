@@ -1,0 +1,5 @@
+{
+  "_note": "Phần nhô ra khỏi mặt tiền của nhà gần đường: ban công, ô văng, bệ cửa, cục nóng điều hòa. Đơn vị mét. reach: tường cách tim đường tối đa; seen: hiện khi cách giữa đoạn bản đồ dưới ngần này; high: chỉ dựng tới độ cao này; hoods: phần cửa sổ có ô văng; out: nhô ra bao nhiêu.",
+  "reach": 80, "seen": 170, "high": 42, "hoods": 0.55,
+  "out": { "sill": 0.13, "hood": 0.42, "cooler": 0.36, "band": 0.12, "cage": 0.42, "balcony": 0.8 }
+}

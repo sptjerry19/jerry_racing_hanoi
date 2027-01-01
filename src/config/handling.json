@@ -30,6 +30,10 @@
   "sideHigh": 0.8,
   "sideFrom": 8,
   "sideTo": 38,
+  "fastGrip": 2.2,
+  "fastFrom": 20,
+  "fastTo": 40,
+  "crossing": 8,
   "assistTime": 0.32,
   "assistMaxAngle": 0.4
 }

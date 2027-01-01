@@ -1,6 +1,6 @@
 import { glass, type Kit, type Landmark3D, matt, metal, type Ring, type Spot } from './kit';
-import { ALONG, asphalt, car, flag, globeLamp, palm, paving, plot, pond, post, sd, strip, tile, tree, turf } from './middle-kit';
-import { park } from './middle-ncc';
+import { ALONG, asphalt, car, flag, globeLamp, palm, paving, plot, pond, post, type Put, sd, strip, tile, tree, turf } from './middle-kit';
+import { park, parkGrown } from './middle-ncc';
 
 // Hanoi Museum (gmp, 2010): three storeys that step outwards over a small ground floor. The map's 58 m outline is only the lowest step;
 // the widths and heights below are scaled from the architects' section and site plan (roof 109 m square, top 30.7 m as in OpenStreetMap).
@@ -70,8 +70,6 @@ function grounds(k: Kit, close: boolean): void {
   for (const r of [plot(2538, 2539, 63.4, 82.2), plot(2556, 2557, 63.4, 82.2), plot(2539, 2556, 63.4, 64.4), plot(2539, 2556, 81.2, 82.2)]) k.prism(r, 0, 0.55, matt(), '#5f6366', matt(), '#7b7f81');
   for (let i = 0; i < 9; i++) { const [x, z] = sd(2542.5 + i % 3 * 5, 68 + Math.floor(i / 3) * 4.8), h = i === 4 ? 6.5 : 4.2; post(k, x, z, 0, h, 0.32, 0.04, '#dfeaee', 5, matt()); }
   for (const s of [2527, 2534, 2561, 2568]) for (const [a, b] of [[47, 60], [64, 82], [86, 99]]) k.prism(plot(s - 0.7, s + 0.7, a, b), 0, 1, matt(), '#55763f');
-  for (const s of [2522, 2531, 2564, 2573]) for (let i = 0; i < 8; i++) palm(k, ...sd(s, 48 + i * 6.8), 7.5 + (i * 5 + s) % 3 * 0.6, i + s);
-  for (const u of [-52, -46, 46, 52]) for (let i = 0; i < 5; i++) palm(k, ...sd(S + u, 113 + i * 2.4 * 5), 7 + (i + Math.abs(u)) % 3 * 0.6, i + u);
   for (const s of [2512, 2580]) for (let i = 0; i < 4; i++) globeLamp(k, ...sd(s, 52 + i * 14));
   // Three flags and the grey name stone beside the gate.
   const [x, z] = sd(2523, 40.5), turn = ALONG;
@@ -81,8 +79,14 @@ function grounds(k: Kit, close: boolean): void {
   const [f, g] = sd(1, 0).map((v, i) => v - sd(0, 0)[i]);
   for (let i = 0; i < 3; i++) flag(k, ...sd(2526 + i * 4.8, 44.5), 14, 4, f, g, i === 1);
   for (const s of [2536, 2559]) k.box(...sd(s, 38.5), turn, 1.2, 1.2, 0, 3.2, matt(), '#5b6063');
-  for (const s of [2489, 2503, 2589, 2603]) for (let i = 0; i < 15; i++) if ((i * 7 + s) % 5) car(k, ...sd(s, 45 + i * 3.6), ALONG, i * 3 + s);
-  for (let i = 0; i < 9; i++) for (const s of [2482, 2510.5, 2582, 2610]) tree(k, ...sd(s, 46 + i * 6.6), 6.5, i * 11 + s);
+}
+/** Royal palms, trees and parked cars of the museum, and the wood of the park round it. */
+export function museumGrown(put: Put): void {
+  parkGrown(put, 2412, 2747, 23);
+  for (const s of [2522, 2531, 2564, 2573]) for (let i = 0; i < 8; i++) palm(put, ...sd(s, 48 + i * 6.8), 7.5 + (i * 5 + s) % 3 * 0.6, i + s);
+  for (const u of [-52, -46, 46, 52]) for (let i = 0; i < 5; i++) palm(put, ...sd(S + u, 113 + i * 2.4 * 5), 7 + (i + Math.abs(u)) % 3 * 0.6, i + u);
+  for (const s of [2489, 2503, 2589, 2603]) for (let i = 0; i < 15; i++) if ((i * 7 + s) % 5) car(put, ...sd(s, 45 + i * 3.6), ALONG, i * 3 + s);
+  for (let i = 0; i < 9; i++) for (const s of [2482, 2510.5, 2582, 2610]) tree(put, ...sd(s, 46 + i * 6.6), 6.5, i * 11 + s);
 }
 
 /** Palace of planning exhibitions behind the museum: a glazed hall under a wide flat roof with rounded edges and a shallow disc. Shape from the air (2010); its height is estimated. */

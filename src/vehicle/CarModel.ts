@@ -1,10 +1,13 @@
-import { CanvasTexture, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, type Object3D, PlaneGeometry } from 'three';
+import { CanvasTexture, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshStandardMaterial, type Object3D, PlaneGeometry } from 'three';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { damp } from '../core/math';
 import type { CarSpec } from './CarSpec';
 import type { Pose } from './Vehicle';
 
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+/** Puts the car a little further from the sun in the shadow map, more where the light only grazes it: its long flanks would throw stripes on themselves. */
+const shade = new MeshDepthMaterial({ side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 8 });
 
 /** The visible car: body lean, steered and rolling wheels, brake lights. */
 export class CarModel {
@@ -42,7 +45,7 @@ export class CarModel {
     }
     this.root.traverse(o => {
       if (!(o instanceof Mesh) || !(o.material instanceof MeshStandardMaterial)) return;
-      o.castShadow = o.material.name !== 'car_glass'; o.receiveShadow = true;
+      o.castShadow = o.material.name !== 'car_glass'; o.receiveShadow = true; o.customDepthMaterial = shade;
       if (o.material.name === 'car_taillight') { this.brakeLight = o.material; o.material.emissive.set('#ff1408'); }
       if (o.material.name === 'car_headlight') { this.headlight = o.material; o.material.emissive.set('#dfeaff'); o.material.emissiveIntensity = 0.8; }
       if (o.material.name === 'car_glass') { this.glass = o.material; o.material.transparent = true; o.material.depthWrite = false; }

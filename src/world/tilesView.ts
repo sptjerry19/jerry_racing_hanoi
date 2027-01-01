@@ -5,6 +5,8 @@ import type { Base, Sign } from './CityView';
 import type { Route } from '../track/Route';
 import { roofs } from './houses';
 import { cleared } from './landmarks';
+import { RELIEF, reliefs, takenBy } from './relief';
+import { cutOff } from './street-kit';
 import { BLOCKS, type Detail, FULL, gapTo, type Manifest, MASS, NONE, reachFor, type TileInfo, urgency, wanted } from './tiles';
 import { Loader, pauseAfter } from './tilesLoad';
 import { blocksOf, joined, massOf, nameSigns, shopsOf } from './tilesMesh';
@@ -119,13 +121,16 @@ export class TilesView {
       if (goal === FULL && !t.full) {
         const sheet = new SignSheet();
         nameSigns(sheet, signs);
-        const shops = shopsOf(sheet, fronts), tops: Mesh[] = [];
+        const shops = shopsOf(sheet, fronts), tops: Mesh[] = [], fine: Mesh[] = [];
         yield;
         const near = (x: number, z: number) => Math.abs(this.route.project(x, z, t.info.s).d) < view.tiles.roofs;
         for (let i = 0; i < buildings.length; i += SLICE) { tops.push(...roofs({ buildings: buildings.slice(i, i + SLICE) }, near).map(p => p.mesh)); yield; }
+        const taken = takenBy(signs, fronts), road = (x: number, z: number) => { const { s, d } = this.route.project(x, z, t.info.s), p = this.route.toWorld(s, 0); return { far: Math.abs(d), x: p.x, z: p.z }; };
+        for (const m of reliefs(buildings, taken, road)) { if (m) fine.push(m); yield; }
+        const relief = joined(fine), spot = this.route.toWorld(t.info.s + this.manifest!.length / 2, 0); relief?.geometry.translate(-spot.x, 0, -spot.z);
         t.signs = sheet.finish();
         if (t.signs) { yield; this.upload((t.signs.material as Material & { map: Texture }).map); yield; }
-        t.full = group([shops, t.signs, joined(tops)]);
+        t.full = group([shops, t.signs, joined(tops), relief && cutOff(spot, [relief], RELIEF)]);
       }
       this.show(t, goal);
       if (goal === FULL) {

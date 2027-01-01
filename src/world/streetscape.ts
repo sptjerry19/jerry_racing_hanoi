@@ -4,16 +4,20 @@ import type { City } from './CityView';
 import { SignPen } from './SignPen';
 import { Crowd, type Pool } from './street-crowd';
 import { cutOff, painted, repeat, Shape, solid, type Stand } from './street-kit';
-import { hedge, leaves, tree, type TreeKind } from './street-leaves';
-import { type Chunk, type Layout, StreetPlan, type Thing } from './street-layout';
+import { hedge, leaves, lump, tree, type TreeKind } from './street-leaves';
+import { type Chunk, type Layout, StreetPlan } from './street-layout';
 import { Lots } from './street-lots';
+import { deal, type ParkedModels, parkedPools } from './street-parked';
 import { LIFE, SEEN, STREAM } from './street-plan';
 import { cuts, type Lake, type StreetCity } from './street-rules';
 import * as things from './street-things';
 
 /** Crown of a tree too far off for anything more: its height and half width. */
-const BLOB: Partial<Record<TreeKind, [number, number]>> = { dome: [5.3, 2.7], dome2: [5.3, 2.7], dome3: [5.3, 2.7], tiers: [5.6, 2.4], palm: [3.6, 2], tall: [8, 3] };
-const TREES: TreeKind[] = ['dome', 'dome2', 'dome3', 'tiers', 'palm', 'tall', 'scrub'];
+const BLOB: Partial<Record<TreeKind, [number, number]>> = { dome: [5.3, 2.7], dome2: [5.3, 2.7], dome3: [5.3, 2.7], tiers: [5.6, 2.4], palm: [3.6, 2], royal: [6.7, 1.9], tall: [8, 3] };
+const TREES: TreeKind[] = ['dome', 'dome2', 'dome3', 'tiers', 'palm', 'royal', 'tall', 'scrub'];
+
+/** Numbers of the squares of the grounds in the crowd, clear of those of the chunks. */
+const GROUNDS = 1e6;
 
 interface Built { group: Group; own: { dispose(): void }[] }
 
@@ -36,12 +40,17 @@ export class Streetscape extends LOD {
   /** Longest single step of building so far, ms. */
   longest = 0;
 
-  constructor(private readonly track: Track, city: StreetCity) {
+  /**
+   * `parked`: the models of cars and scooters at the kerb; without them plain ones drawn here stand in.
+   * `grounds`: what grows and stands on the grounds of the landmarks, in squares; it stays for the whole drive.
+   */
+  constructor(private readonly track: Track, city: StreetCity, private readonly parked: ParkedModels | null = null, grounds: Record<string, Stand[]>[] = []) {
     super();
     this.name = 'street';
-    this.crowd = new Crowd(pools());
+    this.crowd = new Crowd(pools(parked));
     this.crowd.name = 'street-crowd';
     this.add(this.crowd);
+    grounds.forEach((stands, i) => this.stand(GROUNDS + i, stands));
     this.samples(city);
     this.matrixAutoUpdate = false;
     if (city.lakes) this.begin(city);
@@ -126,13 +135,19 @@ export class Streetscape extends LOD {
     yield;
     if (hedges.length) add('median', cutOff(middle, [repeat(this.hedge, leaves(), hedges, middle, false)], 520));
     if (!fixed.empty) { const mesh = solid(fixed, painted); mesh.matrixAutoUpdate = false; add('fixed', mesh); }
-    // Far crowns of the same trees, for seeing them from a distance.
-    const blobs = TREES.flatMap(kind => { const blob = BLOB[kind]; return blob ? (stands[kind] as Thing[] | undefined ?? []).map(t => { const size = t.size ?? 1, tall = t.tall ?? 1; return { x: t.x, z: t.z, turn: t.turn, y: blob[0] * size * tall, size: size * blob[1], tall: 0.95 * tall, wash: t.wash }; }) : []; });
-    if (blobs.length) stands.blob = blobs;
-    this.crowd.put(chunk.index, stands);
+    this.stand(chunk.index, stands);
     group.updateMatrixWorld(true);
     this.add(group);
     this.built.set(chunk.index, { group, own });
+  }
+
+  /** Hand the trees and vehicles of one stretch to the crowd. */
+  private stand(id: number, stands: Record<string, Stand[]>): void {
+    // Far crowns of the same trees, for seeing them from a distance.
+    const blobs = TREES.flatMap(kind => { const blob = BLOB[kind]; return blob ? (stands[kind] ?? []).map(t => { const size = t.size ?? 1, tall = t.tall ?? 1; return { x: t.x, z: t.z, turn: t.turn, y: blob[0] * size * tall, size: size * blob[1], tall: 0.95 * tall, wash: t.wash }; }) : []; });
+    if (blobs.length) stands.blob = blobs;
+    if (this.parked) deal(this.parked, stands);
+    this.crowd.put(id, stands);
   }
 
   private drop(index: number, { group, own }: Built): void {
@@ -162,30 +177,26 @@ export class Streetscape extends LOD {
 }
 
 /** Trees, motorbikes and cars, each model drawn once for the whole road. */
-function pools(): Pool[] {
+function pools(parked: ParkedModels | null): Pool[] {
   const out: Pool[] = [];
   for (const kind of TREES) {
     const { near, far } = tree(kind);
     out.push({ key: kind, geometry: near.geometry(), material: leaves(), from: 0, to: SEEN.near, shadow: true },
       { key: kind, geometry: far.geometry(), material: leaves(), from: SEEN.near, to: SEEN.far, shadow: false });
   }
-  const green = new Shape();
-  green.tint('#60704a');
-  const [top, bottom] = [[0, 1, 0], [0, -1, 0]], ring = [[1, 0, 0], [0, 0, -1], [-1, 0, 0], [0, 0, 1]];
-  ring.forEach((a, i) => {
-    const b = ring[(i + 1) % 4];
-    for (const [p, q, r] of [[a, b, top], [b, a, bottom]]) for (const v of [p, q, r]) green.corner(v[0], v[1], v[2], v[0], v[1] * 0.8 + 0.25, v[2], 0.75, 0.25);
-  });
   // Bushes are too low to be seen from further off: they have no blob.
-  out.push({ key: 'blob', geometry: green.geometry(), material: leaves(), from: SEEN.far, to: SEEN.tree, shadow: false },
-    { key: 'bike', geometry: things.bike().geometry(), material: painted, from: 0, to: SEEN.bike, shadow: true },
+  out.push({ key: 'blob', geometry: lump().geometry(), material: leaves(), from: SEEN.far, to: SEEN.tree, shadow: false });
+  // Hedges on the grounds of the landmarks; those of the median belong to their chunk.
+  out.push({ key: 'hedge', geometry: hedge().geometry(), material: leaves(), from: 0, to: 260, shadow: false });
+  if (parked) out.push(...parkedPools(parked));
+  else out.push({ key: 'bike', geometry: things.bike().geometry(), material: painted, from: 0, to: SEEN.bike, shadow: true },
     { key: 'car', geometry: things.car().geometry(), material: painted, from: 0, to: SEEN.car, shadow: true });
   return out;
 }
 
 /** Adds the street life to the scene. It builds itself round whatever camera draws it. */
-export function addStreetscape(scene: Scene, track: Track, city: StreetCity): Streetscape {
-  const street = new Streetscape(track, city);
+export function addStreetscape(scene: Scene, track: Track, city: StreetCity, parked: ParkedModels | null = null, grounds: Record<string, Stand[]>[] = []): Streetscape {
+  const street = new Streetscape(track, city, parked, grounds);
   scene.add(street);
   return street;
 }

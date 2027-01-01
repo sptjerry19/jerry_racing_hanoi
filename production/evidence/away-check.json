@@ -1,0 +1,207 @@
+{
+ "the mouse is caught at first": {
+  "ok": true,
+  "seen": null
+ },
+ "a hidden page drives on": {
+  "ok": true,
+  "seen": [
+   {
+    "s": 1041.4,
+    "kmh": 79,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": true,
+    "cruising": false,
+    "frames": 5097
+   },
+   {
+    "s": 1151.2,
+    "kmh": 79,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": true,
+    "cruising": false,
+    "frames": 5097
+   }
+  ]
+ },
+ "nothing is drawn meanwhile": {
+  "ok": true,
+  "seen": 0
+ },
+ "it still drives when the player comes back": {
+  "ok": true,
+  "seen": [
+   {
+    "s": 1163.6,
+    "kmh": 79,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": true,
+    "cruising": false,
+    "frames": 5149
+   },
+   {
+    "s": 1181.8,
+    "kmh": 79,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": true,
+    "cruising": false,
+    "frames": 5228
+   }
+  ]
+ },
+ "a key takes the wheel again": {
+  "ok": true,
+  "seen": {
+   "s": 1192.1,
+   "kmh": 78,
+   "d": 6.8,
+   "menu": false,
+   "locked": true,
+   "pilot": false,
+   "cruising": false,
+   "frames": 5267
+  }
+ },
+ "another window over a page in sight: drives on, no menu": {
+  "ok": true,
+  "seen": [
+   {
+    "s": 1038.3,
+    "kmh": 74,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": true,
+    "cruising": false,
+    "frames": 5585
+   },
+   {
+    "s": 1100.9,
+    "kmh": 74,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": true,
+    "cruising": false,
+    "frames": 5888
+   }
+  ]
+ },
+ "the first key counts even without a focus event": {
+  "ok": true,
+  "seen": {
+   "s": 1111.8,
+   "kmh": 72,
+   "d": 7,
+   "menu": false,
+   "locked": true,
+   "pilot": false,
+   "cruising": false,
+   "frames": 5939
+  }
+ },
+ "sightseeing goes on in a hidden page": {
+  "ok": true,
+  "seen": [
+   {
+    "s": 1146.6,
+    "kmh": 51,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": true,
+    "cruising": true,
+    "frames": 6089
+   },
+   {
+    "s": 1195.8,
+    "kmh": 50,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": true,
+    "cruising": true,
+    "frames": 6089
+   }
+  ]
+ },
+ "a car that stands stays where it is": {
+  "ok": true,
+  "seen": [
+   {
+    "s": 1000,
+    "kmh": 0,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": false,
+    "cruising": false,
+    "frames": 6104
+   },
+   {
+    "s": 1000,
+    "kmh": 0,
+    "d": 6.9,
+    "menu": false,
+    "locked": false,
+    "pilot": false,
+    "cruising": false,
+    "frames": 6104
+   }
+  ]
+ },
+ "a paused game stays paused": {
+  "ok": true,
+  "seen": [
+   {
+    "s": 1025.2,
+    "kmh": 74,
+    "d": 6.9,
+    "menu": true,
+    "locked": false,
+    "pilot": false,
+    "cruising": false,
+    "frames": 6417
+   },
+   {
+    "s": 1025.2,
+    "kmh": 74,
+    "d": 6.9,
+    "menu": true,
+    "locked": false,
+    "pilot": false,
+    "cruising": false,
+    "frames": 6417
+   }
+  ]
+ },
+ "letting the pointer go in the game itself, as Esc does, still pauses": {
+  "ok": true,
+  "seen": {
+   "s": 1038.5,
+   "kmh": 71,
+   "d": 6.9,
+   "menu": true,
+   "locked": false,
+   "pilot": false,
+   "cruising": false,
+   "frames": 6540
+  }
+ },
+ "loads in a hidden page as well": {
+  "ok": true,
+  "seen": [
+   7.444,
+   5.702
+  ]
+ },
+ "problems": []
+}

@@ -51,7 +51,7 @@ MIT yêu cầu kèm dòng bản quyền và nội dung giấy phép. Trong `vite
 | `assets/cars/Porsche-911-Carrera-GTS.blend`, `public/models/porsche.glb`, `public/traffic/porsche.glb` | Chủ dự án tự dựng (xác nhận ngày 30/12/2026) | Thuộc chủ dự án; chưa chọn giấy phép cho người khác dùng lại |
 | `assets/cars/Lamborghini-Nero.blend`, `public/models/lamborghini.glb`, `public/traffic/lamborghini.glb` | Chủ dự án tự dựng (xác nhận ngày 30/12/2026) | Thuộc chủ dự án; chưa chọn giấy phép cho người khác dùng lại |
 
-Các mẫu `xe-*.glb` trong `public/traffic` do game tự vẽ bằng code, không vướng quyền của ai. Mẫu nào thêm vào thư mục này sau đó cần ghi nguồn và giấy phép vào bảng trên.
+Các mẫu `xe-*.glb` trong `public/traffic` và mẫu xe đỗ trong `public/models/street` do game tự dựng bằng code (`tools/blender/city`), không mang tên, logo của hãng nào. Khi dựng xe máy có xem ba ảnh Honda Vision trên Wikimedia Commons để lấy tỷ lệ chung; không ảnh nào nằm trong game: `Honda Vision 110-002.JPG` (CC0), `Honda Vision scooter.jpg` (CC BY 2.0), `Honda Vision 110 (Italian Maket).jpg` (CC BY 4.0). Mẫu nào thêm vào thư mục này sau đó cần ghi nguồn và giấy phép vào bảng trên.
 
 Trong tệp `.blend` không có ghi chú tác giả; nguồn gốc ghi theo lời chủ dự án.
 

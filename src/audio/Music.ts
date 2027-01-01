@@ -17,7 +17,6 @@ export class Music {
   private readonly past: string[] = [];
   /** Songs in a row that could not be played. */
   private failed = 0;
-  private held = false;
 
   constructor() {
     this.player.preload = 'auto';
@@ -72,10 +71,6 @@ export class Music {
     const next = following(this.at, this.songs.length, by, this.shuffle, Math.random());
     if (next === this.at) this.player.currentTime = 0;
     this.play(next);
-  }
-  /** Silence while the tab is hidden; the song goes on afterwards. */
-  hold(on: boolean): void {
-    if (on && this.playing) { this.held = true; this.player.pause(); } else if (!on && this.held) { this.held = false; if (this.wanted) void this.player.play().catch(() => { /* the next key press starts it */ }); }
   }
 }
 function remembered(): string | null { try { return localStorage.getItem(LAST); } catch { return null; } }

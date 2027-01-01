@@ -1,5 +1,4 @@
 import { type Kit, type Landmark3D, matt, middle, offset, type Ring, type Spot } from './kit';
-import { TRACK } from './thanhtri-parts';
 import { band, block, edges, podium, roofTop, type Skin } from './south-parts';
 
 /** Directions seen from a building: the road for those on its left and right. */
@@ -30,18 +29,8 @@ export function heading(ring: Ring): number {
 }
 /** A tiled hip roof over a rectangle-like ring: eaves at `y`, ridge `rise` above. */
 export function hipRoof(kit: Kit, ring: Ring, y: number, rise: number, colour = '#9c5037'): void {
-  const eaves = offset(ring, 1.2), [x, z] = middle(ring), ridge: Ring = eaves.map(([a, b]) => [x + (a - x) * 0.45, z + (b - z) * 0.12]);
+  // The ridge follows the longest wall, whichever way that runs.
+  const eaves = offset(ring, 1.2), [x, z] = middle(ring), h = heading(ring), u = Math.sin(h), v = Math.cos(h);
+  const ridge: Ring = eaves.map(([a, b]) => { const along = ((a - x) * u + (b - z) * v) * 0.45, across = ((a - x) * v - (b - z) * u) * 0.12; return [x + along * u + across * v, z + along * v - across * u]; });
   kit.loft(eaves, y, ridge, y + rise, matt(), colour).cap(ridge, y + rise, matt(), colour);
 }
-/** A temple or village hall: low walls under tiled roofs inside its grounds. */
-export function temple(kit: Kit, grounds: Ring, halls: number): void {
-  const [x, z] = middle(grounds), size = Math.min(16, Math.sqrt(Math.abs(spread(grounds))) * 0.35);
-  // Halls in a row along the road, their ridges across it, so that none reaches towards the lanes.
-  const turn = TRACK.route.frame(TRACK.route.project(x, z).s).heading + Math.PI / 2;
-  for (let i = 0; i < halls; i++) {
-    const back = (i - (halls - 1) / 2) * size * 1.15, cx = x + Math.cos(turn) * back, cz = z - Math.sin(turn) * back;
-    const ring: Ring = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const p = a * size * 0.4, q = b * size * 0.8; return [cx - Math.cos(turn) * p + Math.sin(turn) * q, cz + Math.sin(turn) * p + Math.cos(turn) * q]; });
-    kit.walls(ring, 0, 4.2, matt(), '#d9b978'); hipRoof(kit, ring, 4.2, 3.4);
-  }
-}
-const spread = (r: Ring): number => r.reduce((s, [x, z], i) => { const [p, q] = r[(i + 1) % r.length]; return s + x * q - p * z; }, 0) / 2;

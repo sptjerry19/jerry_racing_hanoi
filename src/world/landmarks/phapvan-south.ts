@@ -1,8 +1,9 @@
 import { type Kit, type Landmark3D, matt, metal, middle, offset, type Ring } from './kit';
-import { heading, hipRoof, place, shaft, temple } from './linhdam-kit';
+import { heading, hipRoof, place, shaft } from './linhdam-kit';
 import { busYard } from './phapvan';
 import { OUTLINES as O } from './phapvan-outlines';
 import { band, edges, FLATS, GRID, pier, podium } from './south-parts';
+import { precinct, temple } from './temples';
 
 /** Places beside the stretch at ground level, Pháp Vân to Lĩnh Nam, s 10300 to 15700. Heights without a source are estimates. */
 function towers(kit: Kit, near: boolean, list: [ring: Ring, floors: number, tint: string][]): void {
@@ -10,17 +11,16 @@ function towers(kit: Kit, near: boolean, list: [ring: Ring, floors: number, tint
 }
 /** Temple grounds: a low wall and tiled halls. */
 function grounds(kit: Kit, near: boolean, ring: Ring, halls: number): void {
-  temple(kit, ring, halls);
-  if (!near) return;
-  const inner = offset(ring, -1.5);
-  kit.walls(inner, 0, 1.8, matt(), '#c9a86a');
-  for (const e of edges(inner)) for (let i = 0, n = Math.round(e.size / 6); i < n; i++) pier(kit, e, (i + 0.5) / n, 0.5, 0.3, 0, 2.3, '#b99558');
+  temple(kit, ring, halls, near);
+  if (near) precinct(kit, ring);
 }
 
 export const PHAPVAN_SOUTH: Landmark3D[] = [
   place('den-chua-phap-van', 'Chùa, đình và nhà thờ Pháp Vân', [O.chuaPhapVan, O.dinhPhapVan, O.nhaTho], (kit, near) => {
     grounds(kit, near, O.chuaPhapVan, 3); grounds(kit, near, O.dinhPhapVan, 2);
     kit.walls(offset(O.nhaTho, -9), 0, 9, matt(), '#e6dcc4'); hipRoof(kit, offset(O.nhaTho, -9), 9, 5);
+    // Buttresses with tall windows between them.
+    if (near) for (const e of edges(offset(O.nhaTho, -9))) for (let i = 0, n = Math.max(1, Math.round(e.size / 4)); i < n; i++) { pier(kit, e, (i + 0.06) / n, 0.5, 0.45, 0, 7.6, '#d9cdb2'); if (e.size > 6) { pier(kit, e, (i + 0.55) / n, 1.5, 0.08, 2.2, 7, '#f0e8d6'); pier(kit, e, (i + 0.55) / n, 1.1, 0.12, 2.5, 6.7, '#2d3a42'); } }
   }),
   place('chua-tu-ky', 'Chùa Tứ Kỳ', [O.chuaTuKy], (kit, near) => grounds(kit, near, O.chuaTuKy, 2)),
   place('ben-xe-yen-so', 'Bến xe Yên Sở', [O.yenSo], (kit, near) => busYard(kit, near, O.yenSo, 90)),
