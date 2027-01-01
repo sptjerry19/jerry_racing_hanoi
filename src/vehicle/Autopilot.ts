@@ -150,6 +150,9 @@ export class Autopilot {
     this.index = nearestSpot(raw, car).index;
   }
 
+  /** Take over a car in full flight: from where it is across the road it moves over to the line bit by bit, not at one go. */
+  ease(car: Vehicle): this { this.keep = car.d; return this; }
+
   /** Where to put a car that starts the circuit. */
   static start(track: Track, name: CircuitName): { s: number; d: number; dir: number; y: number } {
     const [{ s, d, main }] = circuit(track, name);

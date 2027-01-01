@@ -80,7 +80,7 @@ async function mechanics() {
   await page.keyboard.press('KeyR'); await wait(100); result.reset = await state();
   await page.keyboard.down('KeyW'); await wait(3000); const before = await state(); await page.keyboard.press('KeyV');
   await page.waitForFunction(name => window.game.car.spec.name !== name, before.car, { timeout: 20000 }); result.swapMoving = [before, await state()]; await page.keyboard.up('KeyW');
-  // A hidden tab stands still.
+  // A hidden tab drives on; for the browser's own way of hiding one see away-check.mjs.
   const hide = hidden => page.evaluate(h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
   await hide(true); const s0 = (await state()).s; await wait(700); const s1 = (await state()).s; await hide(false); await wait(700); result.hiddenTab = { movedWhileHidden: s1 - s0, movedAfter: (await state()).s - s1 };
   // A gamepad: cross up opens the menu at the way out; one up is the lowest place in sight, A takes it and lands on the way out again, so down and A drive on. Then the right trigger.

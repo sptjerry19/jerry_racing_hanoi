@@ -15,7 +15,7 @@ export class MouseLook {
   private tried = 0;
   private touch: { id: number; x: number; y: number } | null = null;
 
-  /** `move` gets radians to the left and up; `lost` is called when the player pressed Esc or went to another window. */
+  /** `move` gets radians to the left and up; `lost` is called when the player pressed Esc, not when they went to another window. */
   constructor(private readonly view: HTMLElement, private readonly move: (yaw: number, lift: number) => void, lost: () => void) {
     document.addEventListener('mousemove', e => {
       if (!this.on || (!this.locked && e.target !== view)) return;
@@ -23,7 +23,7 @@ export class MouseLook {
       if (Math.abs(e.movementX) > spike || Math.abs(e.movementY) > spike) return;
       this.by(e.movementX, e.movementY, 1);
     });
-    document.addEventListener('pointerlockchange', () => { view.classList.toggle('locked', this.locked); if (this.locked && !this.on) document.exitPointerLock(); if (!this.locked && this.on && !document.hidden) lost(); });
+    document.addEventListener('pointerlockchange', () => { view.classList.toggle('locked', this.locked); if (this.locked && !this.on) document.exitPointerLock(); if (!this.locked && this.on) this.released(lost); });
     // The browser wants a key or a click before it locks the pointer again.
     view.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { this.touch ??= { id: e.pointerId, x: e.clientX, y: e.clientY }; view.setPointerCapture(e.pointerId); } else this.grab(); });
     addEventListener('keydown', e => { if (e.code !== 'Escape' && !e.repeat) this.grab(); });
@@ -37,6 +37,10 @@ export class MouseLook {
   use(on: boolean): void {
     this.on = on;
     if (on) this.grab(); else if (this.locked) document.exitPointerLock();
+  }
+  /** The browser lets the pointer go for Esc and for another window alike, and may tell so before the page has lost the focus: look a moment later. */
+  private released(lost: () => void): void {
+    setTimeout(() => { if (this.on && !this.locked && !document.hidden && document.hasFocus()) lost(); }, 80);
   }
   private grab(): void {
     const now = performance.now();

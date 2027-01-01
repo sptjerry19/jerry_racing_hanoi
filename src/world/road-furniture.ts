@@ -1,4 +1,4 @@
-import { BoxGeometry, type BufferGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, MeshStandardMaterial, type Object3D, Shape } from 'three';
+import { BoxGeometry, BufferGeometry, CubicBezierCurve3, CylinderGeometry, ExtrudeGeometry, LatheGeometry, MeshStandardMaterial, type Object3D, Shape, TubeGeometry, Vector2, Vector3 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import setup from '../config/junctions.json';
 import { clamp } from '../core/math';
@@ -10,7 +10,23 @@ import { ownUnderside } from './road-deck';
 /** Depth of the curved head of a pier, metres. */
 const HEAD = 3.6;
 const box = (w: number, h: number, l: number, x: number, y: number, z: number) => new BoxGeometry(w, h, l).translate(x, y, z);
-const rod = (radius: number, height: number, x = 0, z = 0) => new CylinderGeometry(radius * 0.65, radius, height, 8).translate(x, height / 2, z);
+/** Turned round y through [radius, height] steps, sharp where a step is given twice. */
+const turned = (steps: [r: number, y: number][], sides = 14): BufferGeometry => new LatheGeometry(steps.map(([r, y]) => new Vector2(r, y)), sides);
+/** Tapered mast on a flange with its bolts, a wider foot with the door of the fuse box, and a collar on top. */
+const mast = (radius: number, height: number): BufferGeometry[] => [
+  turned([[radius * 2.1, 0], [radius * 2.1, 0.04], [radius * 2.1, 0.04], [radius * 1.35, 0.05], [radius * 1.35, 0.05], [radius * 1.35, 1.1], [radius * 1.02, 1.25], [radius * 0.62, height - 0.12], [radius * 0.62, height - 0.12], [radius * 0.8, height - 0.1], [radius * 0.8, height + 0.05], [0, height + 0.12]]),
+  box(0.012, 0.42, radius * 1.2, radius * 1.3, 0.72, 0), ...[1, 3, 5, 7].map(i => box(0.05, 0.07, 0.05, Math.sin(i * Math.PI / 4) * radius * 1.75, 0.07, Math.cos(i * Math.PI / 4) * radius * 1.75)),
+];
+/** The same corner data for all, so that they can be merged. */
+const merged = (parts: BufferGeometry[]): BufferGeometry => mergeGeometries(parts.map(p => p.index ? p.toNonIndexed() : p));
+
+/** Middles of the three heads of a traffic light. */
+const HEADS: [x: number, y: number, z: number][] = [[7, 6.1, -0.1], [3.4, 6.1, -0.1], [0, 3.3, -0.2]];
+/** Housing on a back board, with a visor over each of the three lamps. The lamps look along -z. */
+function signalHead(x: number, y: number, z: number): BufferGeometry[] {
+  const visor = (up: number) => new CylinderGeometry(0.155, 0.155, 0.22, 14, 1, true, -Math.PI * 0.72, Math.PI * 1.44).rotateX(-Math.PI / 2).translate(x, y + up, z - 0.22), inner = (up: number) => { const g = visor(up).toNonIndexed(), p = g.getAttribute('position'), n = g.getAttribute('normal'); for (let i = 0; i < p.count; i += 3) for (const a of [p, n]) { const q = [0, 1, 2].map(k => a.getComponent(i + 1, k)); for (let k = 0; k < 3; k++) { a.setComponent(i + 1, k, a.getComponent(i + 2, k)); a.setComponent(i + 2, k, q[k]); } } for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i)); return g; };
+  return [box(0.36, 1.12, 0.22, x, y, z), box(0.56, 1.36, 0.02, x, y, z + 0.08), ...[0.36, 0, -0.36].flatMap(up => [visor(up), inner(up)])];
+}
 
 /** Geometries and materials of the things beside the road, made once for every piece of it. */
 function kit(track: Track) {
@@ -18,23 +34,29 @@ function kit(track: Track) {
   // One rounded column each, widening into a hammerhead under the girders.
   head.moveTo(across, -HEAD); head.quadraticCurveTo(across, -1.9, 4.6, -1.55); head.lineTo(wing, -1); head.lineTo(wing, 0);
   head.lineTo(-wing, 0); head.lineTo(-wing, -1); head.lineTo(-4.6, -1.55); head.quadraticCurveTo(-across, -1.9, -across, -HEAD);
-  const arm = (x0: number, x1: number, y: number): BufferGeometry[] => [box(Math.abs(x1 - x0), 0.07, 0.09, (x0 + x1) / 2, y, 0), box(0.75, 0.1, 0.28, x1, y - 0.03, 0)];
+  const arm = (x0: number, x1: number, y: number): BufferGeometry[] => {
+    // A bent tube that leaves the mast upwards, and a flat lamp: housing, cooling ribs, and the pane below.
+    const side = Math.sign(x1 - x0), tube = new TubeGeometry(new CubicBezierCurve3(new Vector3(x0, y - 0.55, 0), new Vector3(x0 + side * 0.25, y - 0.05, 0), new Vector3(x0 + side * 0.9, y + 0.02, 0), new Vector3(x1 - side * 0.25, y, 0)), 9, 0.042, 7), head = new Shape();
+    head.moveTo(-0.4, -0.05); head.lineTo(0.4, -0.035); head.lineTo(0.4, 0.015); head.quadraticCurveTo(0.1, 0.075, -0.4, 0.05); head.lineTo(-0.4, -0.05);
+    const lamp = new ExtrudeGeometry(head, { depth: 0.26, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 1, curveSegments: 4 }).translate(0, 0, -0.13); if (side < 0) lamp.rotateY(Math.PI); lamp.translate(x1, y - 0.01, 0);
+    return [tube, lamp, ...[0, 1, 2, 3].map(i => box(0.02, 0.05, 0.24, x1 - side * (0.05 + i * 0.07), y + 0.07, 0))];
+  };
   const { height } = setup.deckLamps, low = setup.roadLamps.height;
   return {
     concrete: new MeshStandardMaterial({ color: '#b4b1a8', roughness: 0.9 }), steel: new MeshStandardMaterial({ color: '#8d9499', metalness: 0.4, roughness: 0.5 }),
     orange: new MeshStandardMaterial({ color: '#dd6a1f', roughness: 0.7 }), light: new MeshStandardMaterial({ color: '#e9e6d8', roughness: 0.4 }), dark: new MeshStandardMaterial({ color: '#3d4347', roughness: 0.6 }),
     lamps: ([['#e03a2a', 1.4, 0.36], ['#5a4a18', 0, 0], ['#174a2a', 0, -0.36]] as const).map(([colour, glow, up]) => ({
       material: new MeshStandardMaterial({ color: colour, emissive: colour, emissiveIntensity: glow }),
-      geometry: mergeGeometries([[7, 6.1, -0.1], [3.4, 6.1, -0.1], [0, 3.3, -0.2]].map(([x, y, z]) => new CylinderGeometry(0.14, 0.14, 0.05, 14).rotateX(Math.PI / 2).translate(x, y + up, z - 0.13))),
+      geometry: mergeGeometries(HEADS.map(([x, y, z]) => new CylinderGeometry(0.13, 0.13, 0.05, 18).rotateX(Math.PI / 2).translate(x, y + up, z - 0.13))),
     })),
-    heads: new ExtrudeGeometry(head, { depth: 2.4, bevelEnabled: false, curveSegments: 7 }).translate(0, 0, -1.2),
-    column: mergeGeometries([box(2 * flat, 1, 2 * radius, 0, 0.5, 0), new CylinderGeometry(radius, radius, 1, 18).translate(flat, 0.5, 0), new CylinderGeometry(radius, radius, 1, 18).translate(-flat, 0.5, 0)]),
-    post: new CylinderGeometry(1, 1, 1, 14).translate(0, 0.5, 0), cube: box(1, 1, 1, 0, 0.5, 0),
-    twin: mergeGeometries([rod(0.13, height), ...arm(0, 2.6, height), ...arm(0, -2.6, height)]),
-    lamp: mergeGeometries([rod(0.12, low), ...arm(0, 2.4, low)]),
-    signal: mergeGeometries([rod(0.14, 6.4), box(7.5, 0.13, 0.13, 3.7, 6.1, 0), box(0.4, 1.15, 0.24, 7, 6.1, -0.1), box(0.4, 1.15, 0.24, 3.4, 6.1, -0.1), box(0.4, 1.15, 0.24, 0, 3.3, -0.2)]),
-    cone: new ConeGeometry(0.3, 0.9, 12).translate(0, 0.45, 0),
-    bollard: new CylinderGeometry(0.06, 0.07, 0.8, 7).translate(0, 0.4, 0), band: new CylinderGeometry(0.072, 0.072, 0.16, 7).translate(0, 0.6, 0),
+    heads: new ExtrudeGeometry(head, { depth: 2.4, bevelEnabled: false, curveSegments: 12 }).translate(0, 0, -1.2),
+    column: mergeGeometries([box(2 * flat, 1, 2 * radius, 0, 0.5, 0), new CylinderGeometry(radius, radius, 1, 28).translate(flat, 0.5, 0), new CylinderGeometry(radius, radius, 1, 28).translate(-flat, 0.5, 0)]),
+    post: new CylinderGeometry(1, 1, 1, 24).translate(0, 0.5, 0), cube: box(1, 1, 1, 0, 0.5, 0),
+    twin: merged([...mast(0.13, height), ...arm(0, 2.6, height), ...arm(0, -2.6, height)]),
+    lamp: merged([...mast(0.12, low), ...arm(0, 2.4, low)]),
+    signal: merged([...mast(0.14, 6.4), new CylinderGeometry(0.045, 0.085, 7.5, 10).rotateZ(-Math.PI / 2).translate(3.7, 6.1, 0), ...HEADS.flatMap(([x, y, z]) => signalHead(x, y, z)), box(0.2, 0.05, 0.3, 0, 3.5, -0.06), box(0.2, 0.05, 0.3, 0, 3.05, -0.06)]),
+    cone: merged([box(0.62, 0.05, 0.62, 0, 0.025, 0), turned([[0.23, 0.05], [0.05, 0.88], [0.05, 0.88], [0, 0.9]], 18)]),
+    bollard: turned([[0.14, 0], [0.14, 0.02], [0.075, 0.05], [0.075, 0.05], [0.062, 0.76], [0.05, 0.8], [0, 0.815]], 12), band: merged([0.44, 0.63].map(y => new CylinderGeometry(0.0705, 0.0715, 0.1, 12, 1, true).translate(0, y, 0))),
   };
 }
 const kits = new WeakMap<Track, ReturnType<typeof kit>>();

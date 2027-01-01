@@ -84,16 +84,24 @@ export class Vehicle {
     this.place(s, side * (up ? deck.laneOffsets[1] : ground.laneOffsets[1]), side, up ? track.deckY(s) : 0);
   }
 
+  /**
+   * How much more the tyres hold sideways at this speed than real ones would. With real grip the nose comes round ever more
+   * slowly the faster the car goes; this lets it turn at speed much as it does in town. Braking and pulling stay as they are.
+   */
+  private hold(speed: number): number {
+    const { fastGrip, fastFrom, fastTo } = handling;
+    return lerp(1, fastGrip, smooth((Math.abs(speed) - fastFrom) / (fastTo - fastFrom)));
+  }
   /** Steering angle that holds a bend (1/m, positive left) at this speed: geometry plus what the tyres slip. */
   steerFor(bend: number, speed: number): number {
-    const { spec } = this, shape = handling.tireShape, share = bend * speed * speed / handling.gravity;
+    const { spec } = this, shape = handling.tireShape, share = bend * speed * speed / handling.gravity / this.hold(speed);
     const slip = (grip: number, stiff: number, side: number) => Math.tan(Math.asin(clamp(share / (grip * side), -0.9, 0.9)) / shape) / stiff;
     return Math.atan(this.wheelbase * bend) + slip(spec.gripFront, spec.stiffFront, this.sideFront) - slip(spec.gripRear, spec.stiffRear, this.sideRear);
   }
   /** Steering angle at full input. Drivers use less of the tyres the faster they go, and so does a held key. */
   steerLimit(): number {
     const v = Math.abs(this.forwardSpeed), { sideLow, sideHigh, sideFrom, sideTo } = handling;
-    const side = lerp(sideLow, sideHigh, smooth((v - sideFrom) / (sideTo - sideFrom))) * handling.gravity;
+    const side = lerp(sideLow, sideHigh, smooth((v - sideFrom) / (sideTo - sideFrom))) * handling.gravity * this.hold(v);
     return Math.min(handling.maxSteer, this.steerFor(side / Math.max(1, v * v), v));
   }
 
@@ -142,13 +150,13 @@ export class Vehicle {
       const way = Math.sign(u);
       const alongFront = clamp(driveFront - way * brakeFront, -maxFront, maxFront), alongRear = clamp(driveRear - way * brakeRear, -maxRear, maxRear);
 
-      const roll = Math.max(speed, 3), turn = this.steer * (u < 0 ? -1 : 1);
+      const hold = this.hold(u), roll = Math.max(speed, 3), turn = this.steer * (u < 0 ? -1 : 1);
       const slipFront = Math.atan2(w + a * this.yaw, roll) - turn, slipRear = Math.atan2(w - b * this.yaw, roll);
       const spare = (max: number, along: number) => Math.sqrt(Math.max(0.05, 1 - (along / max) ** 2));
       this.sideFront = damp(this.sideFront, loadFront / (m * g * b / L) * spare(maxFront, alongFront), 10, dt);
       this.sideRear = damp(this.sideRear, loadRear / (m * g * a / L) * spare(maxRear, alongRear), 10, dt);
       const sideways = (slip: number, stiff: number, max: number, along: number) =>
-        -max * spare(max, along) * Math.sin(handling.tireShape * Math.atan(stiff * slip));
+        -hold * max * spare(max, along) * Math.sin(handling.tireShape * Math.atan(stiff * slip));
       const leftFront = sideways(slipFront, spec.stiffFront, maxFront, alongFront);
       const leftRear = sideways(slipRear, spec.stiffRear, maxRear * (input.handbrake ? handling.handbrakeGrip : 1), input.handbrake ? 0 : alongRear);
 
@@ -161,7 +169,7 @@ export class Vehicle {
 
       // Stability control: hold the yaw rate near what the steering asks for.
       if (!input.handbrake && speed > 6) {
-        const ask = clamp(u * Math.tan(this.steer) / (L * (1 + 0.0012 * u * u)), -spec.gripFront * g / speed, spec.gripFront * g / speed);
+        const ask = clamp(u * Math.tan(this.steer) / (L * (1 + 0.0012 * u * u)), -hold * spec.gripFront * g / speed, hold * spec.gripFront * g / speed);
         const error = this.yaw - ask, excess = Math.sign(error) * Math.max(0, Math.abs(error) - handling.stabilityFree);
         moment -= handling.stabilityGain * excess * spec.inertia;
       }

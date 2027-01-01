@@ -26,10 +26,22 @@ export const TILE: Record<Kind, [number, number]> = { tube: [32, 13.6], flats: [
 /** Picture size of a facade: about 5 cm to the pixel for houses at the road, less for what stands further off. */
 const PIXELS: Record<Kind, [number, number]> = { tube: [2048, 1024], flats: [1024, 1024], glass: [512, 512], public: [1024, 1024], block: [1024, 1024], hall: [512, 512] };
 
+/**
+ * Something drawn on a facade that stands out of the wall in truth, in metres from the lower left corner of the picture.
+ * relief.ts builds these on the houses near the road, exactly over their picture.
+ */
+export interface Piece { what: 'window' | 'rail' | 'cream-rail' | 'parapet' | 'cage' | 'cooler' | 'band' | 'pier'; x: number; y: number; w: number; h: number }
+const pieces: Partial<Record<Kind, Piece[]>> = {};
+/** The pieces of a facade; there once its picture has been drawn. */
+export const piecesOf = (kind: Kind): Piece[] => pieces[kind] ?? [];
+
 /** Draws in metres: x from the left of the tile, y up from a floor. Everything is nearly white, so the wall colour shows through. */
 class Elevation {
   constructor(readonly c: CanvasRenderingContext2D, private readonly px: number, private readonly py: number, readonly random: () => number) {}
   private base = 0;
+  readonly pieces: Piece[] = [];
+  /** Note a piece that stands out of the wall; y up from the floor in hand. */
+  out(what: Piece['what'], x: number, y: number, w: number, h: number): void { this.pieces.push({ what, x, y: 4 * FLOOR - this.base + y, w, h }); }
   /** Work on floor `row` of four, counted from the top of the tile. */
   floor(row: number): void { this.base = (row + 1) * FLOOR; }
   box(colour: string, x: number, y: number, w: number, h: number): void { this.c.fillStyle = colour; this.c.fillRect(x * this.px, (this.base - y - h) * this.py, w * this.px, h * this.py); }
@@ -50,10 +62,11 @@ class Elevation {
     this.box(frame, x - 0.07, y - 0.07, w + 0.14, h + 0.14); this.pane(x, y, w, h);
     for (let i = 1; i < leaves; i++) this.box(frame, x + w * i / leaves - 0.035, y, 0.07, h);
     this.box('#fbfaf6', x - 0.12, y - 0.16, w + 0.24, 0.1); this.shade(x - 0.12, y - 0.16, w + 0.24, 0.22, 0.25);
+    if (y > 0.8) this.out('window', x, y, w, h);
   }
   bars(colour: string, x: number, y: number, w: number, h: number, step: number): void { for (let i = 0; i <= w / step + 0.01; i++) this.box(colour, x + i * step - 0.02, y, 0.04, h); }
   /** Outdoor unit of an air conditioner on its bracket. */
-  cooler(x: number, y: number): void { this.box('#eceeed', x, y, 0.82, 0.55); this.box('#a9afb1', x + 0.1, y + 0.07, 0.42, 0.42); this.box('#d4d8d8', x + 0.2, y + 0.17, 0.22, 0.22); this.shade(x, y, 0.82, 0.3, 0.35); }
+  cooler(x: number, y: number): void { this.out('cooler', x, y, 0.82, 0.55); this.box('#eceeed', x, y, 0.82, 0.55); this.box('#a9afb1', x + 0.1, y + 0.07, 0.42, 0.42); this.box('#d4d8d8', x + 0.2, y + 0.17, 0.22, 0.22); this.shade(x, y, 0.82, 0.3, 0.35); }
   /** Steel cage hung in front of a window or balcony, with things kept in it. */
   cage(x: number, y: number, w: number, h: number): void {
     this.shade(x, y, w, 0.5, 0.4);
@@ -91,8 +104,8 @@ function tubes(e: Elevation): void {
         e.shade(x + 0.1, 0.16, 3.8, 0.55, 0.42);
         // Balcony seen from the front: slab, rail, sometimes caged in or with a washing line.
         e.box('#f3f0e6', x + 0.1, 0, 3.8, 0.17);
-        if (random() < 0.28) e.cage(x + 0.15, 0.17, 3.7, 2.6);
-        else { e.bars(bay === 'arch' ? '#e9e4d4' : '#6b6f70', x + 0.2, 0.17, 3.6, 0.92, bay === 'arch' ? 0.24 : 0.15); e.box(bay === 'arch' ? '#f3efe2' : '#565a5b', x + 0.12, 1.06, 3.76, 0.07); }
+        if (random() < 0.28) { e.cage(x + 0.15, 0.17, 3.7, 2.6); e.out('cage', x + 0.15, 0, 3.7, 2.8); }
+        else { e.out(bay === 'arch' ? 'cream-rail' : 'rail', x + 0.1, 0, 3.8, 1.13); e.bars(bay === 'arch' ? '#e9e4d4' : '#6b6f70', x + 0.2, 0.17, 3.6, 0.92, bay === 'arch' ? 0.24 : 0.15); e.box(bay === 'arch' ? '#f3efe2' : '#565a5b', x + 0.12, 1.06, 3.76, 0.07); }
         if (random() < 0.35) e.cooler(x + 3.05, 2.45);
         if (random() < 0.3) for (let k = 0; k < 4; k++) e.box(['#7d9668', '#8aa371'][k % 2], x + 0.4 + k * 0.35, 0.9, 0.35, 0.25 + random() * 0.3);
       }
@@ -107,7 +120,7 @@ function flats(e: Elevation): void {
     for (let i = 0; i < 2; i++) {
       const x = i * 7.5;
       e.box('rgba(150,144,134,.35)', x + 0.35, 0.1, 2.9, 3.1); e.shade(x + 0.35, 3.2, 2.9, 1.5, 0.45); e.pane(x + 0.6, 0.2, 2.4, 2.35); e.box('#e9e9e4', x + 1.76, 0.2, 0.08, 2.35);
-      e.box('#f8f7f2', x + 0.25, 0, 3.1, 0.25); e.box('rgba(236,238,236,.94)', x + 0.3, 0.25, 3, 0.85); e.box('#c5c9c8', x + 0.25, 1.08, 3.1, 0.07); e.shade(x + 0.25, 0, 3.1, 0.35);
+      e.box('#f8f7f2', x + 0.25, 0, 3.1, 0.25); e.box('rgba(236,238,236,.94)', x + 0.3, 0.25, 3, 0.85); e.out('parapet', x + 0.25, 0, 3.1, 1.15); e.box('#c5c9c8', x + 0.25, 1.08, 3.1, 0.07); e.shade(x + 0.25, 0, 3.1, 0.35);
       if (e.random() < 0.4) e.box(['#c89084', '#8fa6bd', '#d6c48e', '#eceae4'][Math.floor(e.random() * 4)], x + 0.7 + e.random() * 1.6, 1.2, 0.5, 0.75);
       e.window(x + 4.05, 0.95, 1.35, 1.5, 2); e.window(x + 6.1, 0.95, 0.95, 1.5, 1);
       e.box('rgba(120,116,110,.28)', x + 3.45, 0, 0.32, FLOOR); if (e.random() < 0.7) e.cooler(x + 5.42, 0.3);
@@ -128,8 +141,8 @@ function curtain(e: Elevation): void {
 function civic(e: Elevation): void {
   for (let row = 0; row < 4; row++) {
     e.floor(row);
-    for (let i = 0; i < 4; i++) { const x = i * 4; e.box('#fffaf0', x, 0, 0.5, FLOOR); e.box('rgba(80,70,60,.18)', x + 0.5, 0, 0.06, FLOOR); e.window(x + 0.95, 0.95, 1.2, 1.75, 2); e.window(x + 2.45, 0.95, 1.2, 1.75, 2); }
-    e.box('#fffdf6', 0, 0, 16, 0.38); e.shade(0, 0, 16, 0.35, 0.3); e.box('#fdf9ec', 0, 2.95, 16, 0.12); e.shade(0, 2.95, 16, 0.25, 0.22);
+    for (let i = 0; i < 4; i++) { const x = i * 4; e.out('pier', x, 0, 0.5, FLOOR); e.box('#fffaf0', x, 0, 0.5, FLOOR); e.box('rgba(80,70,60,.18)', x + 0.5, 0, 0.06, FLOOR); e.window(x + 0.95, 0.95, 1.2, 1.75, 2); e.window(x + 2.45, 0.95, 1.2, 1.75, 2); }
+    e.out('band', 0, 0, 16, 0.38); e.box('#fffdf6', 0, 0, 16, 0.38); e.shade(0, 0, 16, 0.35, 0.3); e.box('#fdf9ec', 0, 2.95, 16, 0.12); e.shade(0, 2.95, 16, 0.25, 0.22);
   }
 }
 /** Older collective housing and small office blocks: caged-in balconies next to plain strips of windows. */
@@ -138,7 +151,7 @@ function blocks(e: Elevation): void {
     e.floor(row);
     for (let i = 0; i < 4; i++) {
       const x = i * 4;
-      if (i % 2) { e.box('rgba(140,132,122,.4)', x + 0.2, 0.1, 3.6, 2.9); e.shade(x + 0.2, 3, 3.6, 1.5, 0.45); e.window(x + 0.5, 0.2, 0.9, 2.1, 1, '#a99b86'); e.window(x + 1.8, 1, 1.5, 1.3, 2, '#a99b86'); e.box('#efece3', x + 0.15, 0, 3.7, 0.95); if (e.random() < 0.65) e.cage(x + 0.2, 0.9, 3.6, 2.05); }
+      if (i % 2) { e.box('rgba(140,132,122,.4)', x + 0.2, 0.1, 3.6, 2.9); e.shade(x + 0.2, 3, 3.6, 1.5, 0.45); e.window(x + 0.5, 0.2, 0.9, 2.1, 1, '#a99b86'); e.window(x + 1.8, 1, 1.5, 1.3, 2, '#a99b86'); e.out('parapet', x + 0.15, 0, 3.7, 0.98); e.box('#efece3', x + 0.15, 0, 3.7, 0.95); if (e.random() < 0.65) e.cage(x + 0.2, 0.9, 3.6, 2.05); }
       else { e.window(x + 0.5, 0.95, 1.3, 1.5, 2); e.window(x + 2.3, 0.95, 1.3, 1.5, 2); if (e.random() < 0.55) e.cooler(x + 1.6 + e.random() * 0.4, 0.15); }
       e.box('rgba(96,88,80,.18)', x, 0, 0.06, FLOOR);
     }
@@ -162,6 +175,7 @@ export function facade(kind: Kind): CanvasTexture {
   const c = canvas.getContext('2d')!, e = new Elevation(c, wide / across, high / up, mulberry32(KINDS.indexOf(kind) + 11));
   c.fillStyle = '#fff'; c.fillRect(0, 0, wide, high);
   DRAW[kind](e);
+  pieces[kind] = e.pieces;
   if (kind !== 'glass') e.stains(across, kind === 'flats' ? 30 : 90);
   const t = new CanvasTexture(canvas);
   t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(1 / across, 1 / up); t.colorSpace = SRGBColorSpace; t.anisotropy = 16;

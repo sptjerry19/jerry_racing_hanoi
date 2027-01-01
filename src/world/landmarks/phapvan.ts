@@ -128,7 +128,16 @@ export const PHAPVAN: Landmark3D[] = [
   place('south-tower', 'Chung cư South Tower', [O.southTower], (kit, near) => shaft(kit, near, { ring: O.southTower, y1: 80, skin: FLATS, tint: '#efece4', base: 8 })),
   place('nha-may-nuoc-phap-van', 'Nhà máy nước Pháp Vân', [O.waterworks], (kit, near) => {
     const [x, z] = middle(O.waterworks), turn = heading(O.waterworks);
-    for (const [a, b] of [[-25, -25], [25, -25], [-25, 25]]) kit.prism(circle(x + a, z + b, 15, near ? 24 : 10), 0, 5.5, matt(), '#b9b6ac', matt(), '#8d9a94');
+    for (const [a, b] of [[-25, -25], [25, -25], [-25, 25]]) {
+      const at = (r: number, n = near ? 56 : 14): Ring => circle(x + a, z + b, r, n);
+      if (!near) { kit.prism(at(15), 0, 5.5, matt(), '#b9b6ac', matt(), '#8d9a94'); continue; }
+      // A round tank: footing, ribs in the concrete, a rim, the lid rising to a vent in the middle, a handrail and a ladder.
+      kit.prism(at(15.25), 0, 0.35, matt(), '#a19e95', matt(), '#a19e95').walls(at(15), 0.35, 5.2, matt(), '#b9b6ac').prism(at(15.2), 5.2, 5.5, matt(), '#c7c4ba', matt(), '#c7c4ba');
+      kit.loft(at(14.8), 5.5, at(1.2), 6.5, matt(), '#8d9a94').prism(at(0.9, 12), 6.4, 7.2, matt(), '#a8b0ad', matt(), '#7d8783');
+      for (let i = 0; i < 28; i++) { const g = (i + 0.5) / 28 * Math.PI * 2, u = x + a + Math.cos(g) * 15.05, v = z + b + Math.sin(g) * 15.05; kit.box(u, v, -g, 0.22, 0.4, 0.35, 5.2, matt(), '#aba89e'); kit.box(u, v, -g, 0.05, 0.05, 5.5, 6.5, metal(), '#8a9296'); }
+      for (const y of [6, 6.5]) kit.walls(at(15.05), y - 0.03, y + 0.03, metal(), '#8a9296');
+      for (const k of [-0.25, 0.25]) kit.box(x + a + k, z + b + 15.35, 0, 0.05, 0.05, 0.2, 6.5, metal(), '#7d858a'); for (let y = 0.5; y < 6; y += 0.35) kit.box(x + a, z + b + 15.35, 0, 0.5, 0.04, y, y + 0.04, metal(), '#7d858a');
+    }
     kit.box(x + 25, z + 25, turn, 26, 16, 0, 8, matt(), '#d9cfb4', matt(), '#9c5037');
   }),
 ];

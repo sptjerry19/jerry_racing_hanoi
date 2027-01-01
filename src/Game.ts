@@ -2,6 +2,7 @@ import { ACESFilmicToneMapping, PCFShadowMap, Scene, type Texture, Vector3, WebG
 import { CarAudio } from './audio/CarAudio';
 import { Music } from './audio/Music';
 import { DriveCamera, keepOut, type View, VIEW_NAMES } from './camera/DriveCamera';
+import autopilot from './config/autopilot.json';
 import handling from './config/handling.json';
 import traffic from './config/traffic.json';
 import view from './config/view.json';
@@ -28,7 +29,9 @@ import { CAR_IDS, type CarId, CARS } from './vehicle/CarSpec';
 import { type Pose, Vehicle } from './vehicle/Vehicle';
 import type { Base, Landmark } from './world/CityView';
 import { landmarks, outlines } from './world/landmarks';
+import { grounds } from './world/landmarks/grounds';
 import { clockText, phaseName, SkyClock, weatherName } from './world/sky-state';
+import { loadParked } from './world/street-parked';
 import { addStreetscape, type Streetscape } from './world/streetscape';
 import { Solids } from './world/tilesSolid';
 import { TilesView } from './world/tilesView';
@@ -81,6 +84,13 @@ export class Game {
   /** Sightseeing: the car drives itself, km/h. */
   private cruising = false;
   private cruiseSpeed = 50;
+  /** The player looks at another window. */
+  private away = false;
+  /** Who drives since the player left, until they touch a control again, and how fast, m/s. */
+  private relief: Autopilot | null = null;
+  private reliefSpeed = 0;
+  /** Keeps the game going when the browser stops drawing the page. */
+  private readonly heart = new Worker(new URL('./core/beat.worker.ts', import.meta.url), { type: 'module' });
   private labels?: Labels;
   private landmarks: Landmark[] = [];
   private sight: Landmark | null = null;
@@ -120,11 +130,14 @@ export class Game {
     this.camera.snap(this.now); this.sky(0);
     addEventListener('resize', () => this.resize());
     this.setQuality(this.choice === 'auto' ? 'high' : this.choice);
-    document.addEventListener('visibilitychange', () => this.sleep(document.hidden));
+    addEventListener('blur', () => this.leave()); addEventListener('focus', () => this.comeBack());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.leave(); else if (document.hasFocus()) this.comeBack(); });
+    // Whoever presses a key is back, whatever the browser says; before the key itself is noted, or it would be forgotten again.
+    for (const type of ['keydown', 'pointerdown']) addEventListener(type, () => this.comeBack(), true);
     for (const type of ['keydown', 'pointerdown']) addEventListener(type, () => this.audio.unlock());
     this.loop = new GameLoop({
       fixedDt: () => handling.step, maxFrameDt: () => handling.maxFrame,
-      step: dt => this.step(dt), render: (alpha, dt) => this.render(alpha, dt),
+      step: dt => this.step(dt), render: (alpha, dt, seen) => this.render(alpha, dt, seen),
     });
   }
 
@@ -145,14 +158,17 @@ export class Game {
       if (car && tiles.ready && landmarks.ready) break;
       // The road can be driven without its surroundings: they keep trying to arrive.
       if (now > limit) { this.hud.toast('Mạng chậm: nhà cửa sẽ hiện dần'); break; }
-      await new Promise(r => setTimeout(r, 8));
+      // By the heartbeat: a page out of sight would load for minutes on its own timers.
+      await new Promise<void>(r => { this.heart.onmessage = () => r(); this.heart.postMessage(8); });
     }
+    this.heart.onmessage = () => { this.loop.beat(); if (this.away) this.heart.postMessage(autopilot.away.beat); };
     this.loading.show('Đang chuẩn bị hình ảnh…', 0.92);
     await Promise.all([this.renderer.compileAsync(this.world.scene, this.camera.camera), this.renderer.compileAsync(landmarks.samples, this.camera.camera, this.world.scene)]);
     if (this.choice === 'auto') this.setQuality(pickQuality(q => this.measure(q), view.auto.budget));
     this.loading.done();
     this.started = true;
-    if (!document.hidden) this.loop.start();
+    this.loop.start();
+    if (document.hidden) this.leave();
   }
 
   /** What is always there, once its file has come. */
@@ -167,8 +183,8 @@ export class Game {
   }
   /** Trees and street life, whenever they are ready: the start does not wait for them. */
   private async streetLife(base: Base): Promise<void> {
-    const buildings = await this.tiles.roadside(), stage = new Scene();
-    const street = addStreetscape(stage, this.track, { ...base, buildings });
+    const [buildings, parked] = await Promise.all([this.tiles.roadside(), loadParked().catch(e => { console.warn('public/models/street:', e); return null; })]), stage = new Scene();
+    const street = addStreetscape(stage, this.track, { ...base, buildings }, parked, grounds());
     // Shaders first, so that it comes into view without a hitch.
     await this.renderer.compileAsync(stage, this.camera.camera, this.world.scene);
     this.world.scene.add(...stage.children);
@@ -231,13 +247,26 @@ export class Game {
     }
     return times.sort((a, b) => a - b)[times.length >> 1];
   }
-  /** A hidden tab stops the game and its sound. */
-  private sleep(hidden: boolean): void {
-    if (!this.started) return;
-    if (hidden) {
-      this.loop.stop();
-      const { muted } = this.audio; this.audio.muted = true; this.audio.update(0, 0, 0, 0); this.audio.muted = muted; this.music.hold(true);
-    } else { this.music.hold(false); this.input.release(); this.watch.reset(); this.loop.start(); }
+  /** The player goes to another window or tab: the game goes on, and somebody else takes the wheel of a moving car. A pause stays a pause. */
+  private leave(): void {
+    if (this.away || !this.started) return;
+    this.away = true; this.heart.postMessage(autopilot.away.beat);
+    this.relieve();
+  }
+  private comeBack(): void {
+    if (!this.away) return;
+    this.away = false; this.input.release(); this.watch.reset();
+    if (this.relief && this.relief === this.pilot) this.hud.toast('Xe đang tự chạy, bấm phím lái để cầm lái');
+  }
+  /** Drive on for a player who is away, at the speed the car has. Facing the traffic or off every lane it just rolls to a stop. */
+  private relieve(): void {
+    const { car, track } = this, { from, least, most } = autopilot.away;
+    if (this.pilot || this.menu.open || car.forwardSpeed * 3.6 < from) return;
+    const name = Autopilot.join(track, car);
+    if (!name) return;
+    this.reliefSpeed = clamp(car.speed * 3.6, least, most) / 3.6;
+    // Calm, but with all of the brakes: it may take over at 300 km/h behind a truck.
+    this.pilot = this.relief = new Autopilot(track, name, this.reliefSpeed, car, { ...CALM, brake: 1 }).ease(car);
   }
 
   /** The first screen: the car waits at the first start while the player chooses. */
@@ -401,8 +430,10 @@ export class Game {
     this.before = this.now;
     const { car, input } = this;
     if (this.pilot) {
-      if (this.cruising && this.traffic) this.pilot.topSpeed = Math.min(this.cruiseSpeed / 3.6, this.traffic.freeSpeed(car));
-      car.step(dt, this.pilot.drive(car, this.cruising && this.traffic?.solid ? this.traffic : undefined, dt));
+      // Sightseeing, or driving on for a player who is away: among the others. A tool's pilot knows its own speed.
+      const pace = this.cruising ? this.cruiseSpeed / 3.6 : this.pilot === this.relief ? this.reliefSpeed : 0;
+      if (pace && this.traffic) this.pilot.topSpeed = Math.min(pace, this.traffic.freeSpeed(car));
+      car.step(dt, this.pilot.drive(car, pace && this.traffic?.solid ? this.traffic : undefined, dt));
     }
     else {
       const { controls } = input, steer = this.settings.assist && !controls.handbrake && input.keyboard ? this.assist.update(car, input.steerKey, controls.steer) : controls.steer;
@@ -420,12 +451,14 @@ export class Game {
     }
   }
 
-  private render(alpha: number, dt: number): void {
+  private render(alpha: number, dt: number, seen: boolean): void {
     const { input } = this, begun = performance.now();
     input.update(dt, this.car.speed);
     if (input.look.x || input.look.y) this.camera.drag(-input.look.x * 2.6 * dt, input.look.y * 1.6 * dt);
-    if (this.cruising) { if (input.grabs) this.cruise(false); else this.chooseSight(); }
-    else if (input.active) { this.pilot = null; }
+    // A gamepad keeps its last state while another window has the focus.
+    const grabs = input.grabs && !this.away, active = input.active && !this.away;
+    if (this.cruising) { if (grabs) this.cruise(false); else this.chooseSight(); }
+    else if (active) this.pilot = null;
     const { car, before: a, now: b } = this;
     const pose: Pose = {
       x: lerp(a.x, b.x, alpha), y: lerp(a.y, b.y, alpha), z: lerp(a.z, b.z, alpha), heading: lerp(a.heading, b.heading, alpha),
@@ -455,10 +488,10 @@ export class Game {
     this.labels?.update(this.camera.camera);
     this.settled = this.stream(begun);
     if (this.arriving && (this.tiles.ready || begun > this.arriving)) { this.arriving = 0; this.loop.timeScale = 1; this.loading.done(); }
-    this.renderer.render(this.world.scene, this.camera.camera);
+    if (seen) this.renderer.render(this.world.scene, this.camera.camera);
     this.jobs.run(this.arriving ? view.build.loading : view.build.playing);
     this.work = performance.now() - begun;
-    if (this.choice === 'auto' && this.quality !== 'low' && !this.arriving && this.watch.add(dt * 1000)) {
+    if (this.choice === 'auto' && this.quality !== 'low' && !this.arriving && !this.away && this.watch.add(dt * 1000)) {
       this.setQuality(this.quality === 'high' ? 'medium' : 'low'); this.hud.toast(`Giảm chất lượng hình cho mượt: ${LOOKS[this.quality].name.toLowerCase()}`);
     }
   }

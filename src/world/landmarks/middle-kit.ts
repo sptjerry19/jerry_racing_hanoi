@@ -1,6 +1,6 @@
 import { DoubleSide, type MeshStandardMaterial } from 'three';
 import { mulberry32 } from '../../core/rng';
-import { glass, inside, type Kit, matt, metal, type Ring, skin, type Spot } from './kit';
+import { inside, type Kit, matt, metal, type Ring, skin, type Spot } from './kit';
 
 // Phạm Hùng and Khuất Duy Tiến run dead straight from s 2300 to 4000, so a place beside them is a plain sum.
 const TURN = 0.65, SIN = Math.sin(TURN), COS = Math.cos(TURN);
@@ -61,24 +61,19 @@ function lathe(k: Kit, x: number, z: number, steps: [y: number, r: number][], n:
 }
 export const post = (k: Kit, x: number, z: number, y0: number, y1: number, r0: number, r1 = r0, colour = '#8f979d', n = 6, material = metal()): void => lathe(k, x, z, [[y0, r0], [y1, r1], [y1, 0]], n, 0, colour, material);
 
-const LEAVES = ['#5c7d42', '#6b8a49', '#54733d', '#7a9650', '#648346'];
-/** Leafy tree of `h` metres: about 60 triangles, or 30 when `plain`. */
-export function tree(k: Kit, x: number, z: number, h: number, number: number, plain = false): void {
-  const seed = Math.abs(Math.round(number));
-  const r = h * (0.3 + seed % 7 * 0.015), low = h * 0.28, colour = LEAVES[seed % LEAVES.length], turn = seed * 0.7;
-  if (plain) { lathe(k, x, z, [[low * 0.7, r * 0.6], [h * 0.6, r * 1.05], [h * 0.9, r * 0.5], [h, 0]], 5, turn, colour, matt(), 0.12); return; }
-  lathe(k, x, z, [[0, 0.2], [low + 0.5, 0.13]], 3, turn, '#6f6152');
-  lathe(k, x, z, [[low, r * 0.3], [low + h * 0.16, r * 0.95], [h * 0.68, r], [h * 0.92, r * 0.55], [h, 0]], 7, turn, colour, matt(), 0.16);
-}
-/** Royal palm: about 45 triangles. */
-export function palm(k: Kit, x: number, z: number, h: number, seed: number): void {
-  lathe(k, x, z, [[0, 0.26], [h, 0.14]], 4, seed, '#a39a88');
-  for (let i = 0; i < 8; i++) {
-    const a = seed + i * 0.785, long = 2.6 + (seed * 7 + i) % 3 * 0.35, s = Math.sin(a), c = Math.cos(a), rise = i % 2 ? 0.9 : 0.3;
-    const at = (f: number, y: number, w: number) => [x + s * long * f - c * w, y, z + c * long * f + s * w], y = h + rise;
-    k.quad(at(0, h, -0.1), at(0, h, 0.1), at(0.55, y, 0.42), at(0.55, y, -0.42), matt(), i % 2 ? '#5f8142' : '#6d8f4b').tri(at(0.55, y, -0.42), at(0.55, y, 0.42), at(1, y - 1.5, 0), matt(), '#587a3e');
-  }
-}
+/** Something that grows or is parked on the grounds of a landmark. It stands in the crowd of the street, which knows how to show thousands of them at every distance; see grounds.ts. */
+export interface Grown { what: 'tree' | 'palm' | 'car' | 'shrub' | 'hedge'; x: number; z: number; turn: number; /** Metres high; 0 for a car. */ h: number; n: number }
+export type Put = (g: Grown) => void;
+/** Leafy tree of `h` metres. `n` picks its kind, colour and turn. */
+export const tree = (put: Put, x: number, z: number, h: number, n: number): void => put({ what: 'tree', x, z, h, n: Math.abs(Math.round(n)), turn: n * 0.7 });
+/** Royal palm with a trunk of `h` metres. */
+export const palm = (put: Put, x: number, z: number, h: number, n: number): void => put({ what: 'palm', x, z, h, n: Math.abs(Math.round(n)), turn: n });
+/** Clipped round shrub, about `h` metres high. */
+export const shrub = (put: Put, x: number, z: number, h: number, n: number): void => put({ what: 'shrub', x, z, h, n: Math.abs(Math.round(n)), turn: n });
+/** Leaves of the hedge behind a railing, over the plain body that `railing` draws. */
+export function hedgerow(put: Put, s0: number, s1: number, d: number): void { const n = Math.max(1, Math.round((s1 - s0) / 2.5)); for (let i = 0; i < n; i++) { const [x, z] = sd(s0 + (i + 0.5) * (s1 - s0) / n, d + 1.6); put({ what: 'hedge', x, z, h: 0.75, n: i, turn: ALONG + (i % 2) * Math.PI }); } }
+/** Parked car along `turn`. */
+export const car = (put: Put, x: number, z: number, turn: number, n: number): void => put({ what: 'car', x, z, h: 0, n: Math.abs(Math.round(n)), turn });
 /** Flagpole with a red flag blowing along (fx, fz). */
 export function flag(k: Kit, x: number, z: number, h: number, size: number, fx: number, fz: number, star = false): void {
   post(k, x, z, 0, h, 0.1, 0.06, '#d5d9db', 4);
@@ -102,15 +97,10 @@ export function scatter(s0: number, s1: number, d0: number, d1: number, gap: num
     if (r() < 0.86 && !avoid.some(a => inside(p, a))) put(p[0], p[1], n, d);
   }
 }
-/** Parked car, 4.4 m along `turn`. */
-export function car(k: Kit, x: number, z: number, turn: number, n: number): void {
-  const colour = ['#c9cccd', '#5d646a', '#9aa1a5', '#8d3a34', '#b8bcbe'][n % 5];
-  k.box(x, z, turn, 1.8, 4.4, 0.3, 0.95, matt(), colour).box(x, z, turn, 1.6, 2.3, 0.95, 1.45, glass(), '#5b6971', matt(), colour);
-}
 /** Low iron railing on posts with a clipped hedge behind it, from s0 to s1 at distance d. */
 export function railing(k: Kit, s0: number, s1: number, d: number): void {
   const [x, z] = sd((s0 + s1) / 2, d), long = s1 - s0, [u, v] = sd((s0 + s1) / 2, d + 1.6);
   for (const y of [0.45, 1.05, 1.65]) k.box(x, z, ALONG, 0.06, long, y, y + 0.07, matt(), '#3b4244');
   for (let i = 0; i <= long / 3; i++) k.box(...sd(s0 + i * 3, d), ALONG, 0.14, 0.14, 0, 1.85, matt(), '#3b4244');
-  k.box(u, v, ALONG, 1.3, long, 0, 0.75, matt(), '#55763f');
+  k.box(u, v, ALONG, 1.1, long, 0, 0.62, matt(), '#4a5c36');
 }

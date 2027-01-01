@@ -1,0 +1,10 @@
+{
+  "_note": "Xe đỗ ven đường. file: tệp trong public/models/street; share: phần xe đỗ dùng mẫu này; triangles: số tam giác ở gần, vừa, xa; reach: thấy mẫu gần tới bao nhiêu mét và mẫu vừa tới bao nhiêu mét (mẫu xa hiện tới SEEN trong street-plan.ts).",
+  "car": [
+    { "file": "sedan.glb", "share": 0.62, "triangles": [10000, 2400, 420], "reach": [26, 90] },
+    { "file": "suv.glb", "share": 0.38, "triangles": [10000, 2400, 420], "reach": [26, 90] }
+  ],
+  "bike": [
+    { "file": "scooter.glb", "share": 1, "triangles": [5200, 1300, 260], "reach": [16, 55] }
+  ]
+}

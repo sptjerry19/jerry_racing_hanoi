@@ -1,7 +1,7 @@
 import type { MeshStandardMaterial } from 'three';
 import { mulberry32 } from '../../core/rng';
 import { glass, type Kit, type Landmark3D, matt, metal, middle, offset, type Ring, scaled, type Spot } from './kit';
-import { ALONG, asphalt, car, clad, palm, paving, plot, post, ring, sd, tile, tree } from './middle-kit';
+import { ALONG, asphalt, car, clad, palm, paving, plot, post, type Put, ring, sd, tile, tree } from './middle-kit';
 import { OUTLINES } from './middle-outlines';
 
 type Name = keyof typeof OUTLINES;
@@ -195,10 +195,14 @@ function mall(k: Kit, close: boolean): void {
     const d = -274 + i * 15.5 + e;
     k.quad(c(3268, d, 2.6), c(3306, d, 2.6), c(3306, d + 5.4, 3), c(3268, d + 5.4, 3), matt(), '#d9dbd9');
     for (let j = 0; j < 4; j++) post(k, ...sd(3270 + j * 11.5, d + 2.7), 0, 2.8, 0.09, 0.09, '#9ba2a4', 4);
-    for (let j = 0; j < 12; j++) if ((i * 5 + j * 3 + (e ? 1 : 0)) % 4) car(k, ...sd(3270 + j * 3, d + 2.6), ALONG + Math.PI / 2, i + j * 2);
   }
-  for (let i = 0; i < 10; i++) { tree(k, ...sd(3313, -278 + i * 14.4), 7.5, i * 7 + 2); if (i < 7) tree(k, ...sd(3262 + i * 8, -141), 8, i * 5 + 1); }
-  for (let i = 0; i < 5; i++) palm(k, ...sd(3152 + i * 20, -134), 7, i * 3);
+}
+/** Trees and parked cars round the mall and before the office of Viglacera. */
+export function townGrown(put: Put): void {
+  for (let i = 0; i < 8; i++) for (const e of [0, 6.2]) for (let j = 0; j < 12; j++) if ((i * 5 + j * 3 + (e ? 1 : 0)) % 4) car(put, ...sd(3270 + j * 3, -274 + i * 15.5 + e + 2.6), ALONG + Math.PI / 2, i + j * 2);
+  for (let i = 0; i < 10; i++) { tree(put, ...sd(3313, -278 + i * 14.4), 7.5, i * 7 + 2); if (i < 7) tree(put, ...sd(3262 + i * 8, -141), 8, i * 5 + 1); }
+  for (let i = 0; i < 5; i++) palm(put, ...sd(3152 + i * 20, -134), 7, i * 3);
+  for (let i = 0; i < 8; i++) tree(put, ...sd(3428 + i * 8, 142), 7, i * 9);
 }
 
 /** Vincom Center, the base under towers C6 and C7: teal glass behind tall golden shards. */
@@ -224,7 +228,7 @@ function grandPlaza(k: Kit, close: boolean): void {
 const place = (id: string, name: string, at: Name, clear: Ring, build: (k: Kit, close: boolean) => void): Landmark3D => { const [x, z] = middle(outline(at)); return { id, name, x, z, clear: [clear], near: k => build(k, true), far: k => build(k, false) }; };
 /** Towers and malls from Trần Duy Hưng to Khuất Duy Tiến. Outlines from OpenStreetMap; sources of heights and floors in data/register/middle.csv. */
 export const TOWNSCAPE: Landmark3D[] = [
-  place('viglacera', 'Trụ sở Viglacera', 'viglacera', offset(outline('viglacera'), 3), (k, close) => { viglacera(k, close); if (close) { k.cap(plot(3425, 3490, 140, 205), 0.012, paving()); for (let i = 0; i < 8; i++) tree(k, ...sd(3428 + i * 8, 142), 7, i * 9); } }),
+  place('viglacera', 'Trụ sở Viglacera', 'viglacera', offset(outline('viglacera'), 3), (k, close) => { viglacera(k, close); if (close) { k.cap(plot(3425, 3490, 140, 205), 0.012, paving());  } }),
   place('go-thang-long', 'GO! Thăng Long', 'go', offset(outline('go'), 6), mall),
   place('vincom', 'Vincom Center Trần Duy Hưng', 'vincom', offset(outline('vincom'), 2), vincom),
   place('grand-plaza', 'Grand Plaza Hanoi', 'grandPodium', offset(outline('grandPodium'), 1), grandPlaza),

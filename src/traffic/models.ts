@@ -22,9 +22,12 @@ export async function modelFiles(): Promise<string[]> {
 
 interface Bucket { map: Texture | null; data: number[]; index: number[] }
 
-/** Read one file and make it fit for the road: nose to +z, wheels on the ground, a believable size, few triangles. */
-export async function loadModel(file: string, shrink: Shrinker): Promise<Model> {
-  const { scene } = await loader.loadAsync(ROOT + encodeURIComponent(file)), orders = ordersOf(file), meshes: Mesh[] = [];
+/**
+ * Read one file and make it fit for the road: nose to +z, wheels on the ground, a believable size, few triangles.
+ * `folder` is where it lies and `triangles` how many each distance may have; both default to those of the traffic.
+ */
+export async function loadModel(file: string, shrink: Shrinker, folder = ROOT, triangles?: number[]): Promise<Model> {
+  const { scene } = await loader.loadAsync(folder + encodeURIComponent(file)), orders = ordersOf(file), meshes: Mesh[] = [];
   scene.updateMatrixWorld(true);
   scene.traverseVisible(o => { if (o instanceof Mesh && (o.geometry as BufferGeometry).getAttribute('position')) meshes.push(o); });
   if (!meshes.length) throw new Error('no meshes');
@@ -64,7 +67,7 @@ export async function loadModel(file: string, shrink: Shrinker): Promise<Model> 
   const sum = [...buckets.values()].reduce((n, b) => n + b.index.length / 3, 0), parts: Model['parts'] = [];
   for (const { map, data, index } of buckets.values()) {
     if (!index.length) continue;
-    const share = index.length / 3 / sum, levels = await shrink.run({ data: new Float32Array(data), stride: STRIDE, index: new Uint32Array(index) }, setup.triangles[body.kind].map(n => Math.max(24, Math.round(n * share))));
+    const share = index.length / 3 / sum, levels = await shrink.run({ data: new Float32Array(data), stride: STRIDE, index: new Uint32Array(index) }, (triangles ?? setup.triangles[body.kind]).map(n => Math.max(24, Math.round(n * share))));
     parts.push({ map, levels: levels.map(geometry) });
   }
   return { file, body, height: size.y * k, parts };

@@ -8,34 +8,37 @@ type Cell = keyof typeof CELL;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
 function leafPicture(): DataTexture {
-  const size = 512, half = size / 2, canvas = document.createElement('canvas'), random = mulberry32(5);
+  const size = 1024, half = size / 2, canvas = document.createElement('canvas'), random = mulberry32(5);
   canvas.width = canvas.height = size;
   const c = canvas.getContext('2d', { willReadFrequently: true })!;
+  /** One leaf from its stalk: the half away from the light is darker, the rib between them pale. */
   const leaf = (x: number, y: number, long: number, wide: number, turn: number, light: number) => {
     c.save(); c.translate(x, y); c.rotate(turn);
-    c.fillStyle = `rgb(${light * 0.98},${light},${light * 0.84})`; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(long * 0.45, -wide, long, 0); c.quadraticCurveTo(long * 0.45, wide, 0, 0); c.fill();
-    c.strokeStyle = 'rgba(255,255,220,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, 0); c.lineTo(long * 0.9, 0); c.stroke(); c.restore();
+    for (const side of [1, -1]) { const l = light * (side > 0 ? 1 : 0.84); c.fillStyle = `rgb(${l * 0.98},${l},${l * 0.84})`; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(long * 0.42, -wide * side, long, 0); c.lineTo(0, 0); c.fill(); }
+    c.strokeStyle = 'rgba(255,255,220,.22)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, 0); c.lineTo(long * 0.9, 0); c.stroke(); c.restore();
   };
+  const twig = (x: number, y: number, a: number, long: number, wide: number) => { c.strokeStyle = 'rgb(112,104,84)'; c.lineWidth = wide; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * long, y + Math.sin(a) * long); c.stroke(); };
   const within = (x: number, y: number, draw: () => void) => { c.save(); c.beginPath(); c.rect(x, y, half, half); c.clip(); c.translate(x, y); draw(); c.restore(); };
+  // A bough: twigs spread from the middle, each ending in a rosette of long leaves. The ones drawn last lie on top and are lightest.
   within(0, 0, () => {
-    for (let i = 0; i < 170; i++) {
-      const a = random() * 7, r = Math.sqrt(random()) * 98, x = half / 2 + Math.cos(a) * r, y = half / 2 + Math.sin(a) * r - 6;
-      const lean = Math.PI / 2 + (random() - 0.5) * 1.5; for (let k = 0; k < 4; k++) leaf(x + (k - 1.5) * 3, y + random() * 8, 14 + random() * 9, 5, lean + (random() - 0.5) * 1.1, 118 + random() * 120 - r * 0.2);
-    }
+    const ends = Array.from({ length: 74 }, (_, i) => { const a = i * GOLDEN + random() * 0.5, r = Math.sqrt((i + 0.5) / 74) * 196 * (0.88 + 0.2 * Math.sin(a * 3 + 1)); return [half / 2 + Math.cos(a) * r, half / 2 + Math.sin(a) * r - 8, a, r]; });
+    for (const [, , a, r] of ends) twig(half / 2, half / 2, a, r * 0.95, 2.5);
+    ends.sort(() => random() - 0.5).forEach(([x, y, a], i) => { const n = 7 + Math.floor(random() * 3), off = random() * 6; for (let k = 0; k < n; k++) leaf(x, y, 34 + random() * 18, 10 + random() * 3, off + k / n * 6.283 + Math.cos(a) * 0.3, 128 + i * 1.25 + random() * 40); });
   });
   within(half, 0, () => {
-    for (let i = 0; i < 520; i++) {
-      const a = random() * 7, r = Math.sqrt(random()) * (92 + 22 * Math.sin(a * 5));
-      leaf(half / 2 + Math.cos(a) * r, half / 2 + Math.sin(a) * r, 9 + random() * 6, 3.6, random() * 7, 125 + random() * 110);
+    for (let k = 0; k < 15; k++) { const a = k / 15 * 6.283; twig(half / 2, half / 2, a, 170 + 34 * Math.sin(a * 5), 2.5); }
+    for (let i = 0; i < 1500; i++) {
+      const a = random() * 7, r = Math.sqrt(random()) * (186 + 42 * Math.sin(a * 5));
+      leaf(half / 2 + Math.cos(a) * r, half / 2 + Math.sin(a) * r, 15 + random() * 10, 5.5, random() * 7, 128 + i * 0.045 + random() * 60);
     }
   });
   within(0, half, () => {
-    c.fillStyle = 'rgb(196,190,120)'; c.fillRect(0, half / 2 - 3, half, 6);
-    for (let x = 4; x < half - 6; x += 5) for (const s of [1, -1]) leaf(x, half / 2, 104 * Math.sin(Math.PI * Math.min(1, 0.22 + x / half * 0.8)) + 8, 4, s * (1.0 - x / half * 0.45), 135 + random() * 90);
+    c.fillStyle = 'rgb(196,190,120)'; c.fillRect(0, half / 2 - 5, half, 10);
+    for (let x = 6; x < half - 10; x += 7) for (const s of [1, -1]) leaf(x, half / 2, 208 * Math.sin(Math.PI * Math.min(1, 0.22 + x / half * 0.8)) + 14, 7, s * (1.0 - x / half * 0.45), 135 + random() * 90);
   });
-  within(half, half, () => { c.fillStyle = 'rgb(86,96,70)'; c.fillRect(0, 0, half, half); for (let i = 0; i < 1500; i++) leaf(random() * half, random() * half, 14 + random() * 10, 5, random() * 7, 90 + random() * 130); });
+  within(half, half, () => { c.fillStyle = 'rgb(86,96,70)'; c.fillRect(0, 0, half, half); for (let i = 0; i < 3600; i++) leaf(random() * half, random() * half, 24 + random() * 16, 8, random() * 7, 112 + i * 0.02 + random() * 60); });
   // A grey spot in the middle of the closed quarter: bark takes its colour from that one point.
-  c.fillStyle = 'rgb(168,162,154)'; c.fillRect(half * 1.5 - 4, half * 1.5 - 4, 8, 8);
+  c.fillStyle = 'rgb(168,162,154)'; c.fillRect(half * 1.5 - 8, half * 1.5 - 8, 16, 16);
   // Colour under the holes, so that far leaves get no dark rim.
   const { data } = c.getImageData(0, 0, size, size), out = new Uint8Array(data.length);
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
@@ -60,6 +63,13 @@ const BARK: [number, number] = [0.75, 0.25];
 class Plant extends Shape {
   bark(a: [number, number, number], b: [number, number, number], r0: number, r1: number, colour: string, sides = 6): this {
     return this.tint(colour).bar(a, b, r0, r1, sides);
+  }
+  /** Trunk with a flared foot, leaning a little on its way up through the given points. */
+  trunk(points: [x: number, y: number, z: number, r: number][], colour: string, sides = 8): this {
+    const [[x, y, z, r]] = points;
+    if (sides > 4) { this.bark([x, y, z], [x, y + 0.14, z], r * 1.75, r * 1.3, colour, sides); this.bark([x, y + 0.14, z], [x + (points[1][0] - x) * 0.12, y + 0.55, z + (points[1][2] - z) * 0.12], r * 1.3, r, colour, sides); }
+    for (let i = 0; i + 1 < points.length; i++) { const [a, b, c, p] = points[i], [d, e, f, q] = points[i + 1], up = i || sides <= 4 ? 0 : 0.5; this.bark([a + (d - a) * up / (e - b), b + up, c + (f - c) * up / (e - b)], [d, e, f], p, q, colour, sides); }
+    return this;
   }
   override corner(x: number, y: number, z: number, nx: number, ny: number, nz: number, u = BARK[0], v = BARK[1]): void { super.corner(x, y, z, nx, ny, nz, u, v); }
   /** Closed dark mass inside a crown. */
@@ -89,8 +99,8 @@ class Plant extends Shape {
   }
 }
 
-export type TreeKind = 'dome' | 'dome2' | 'dome3' | 'tiers' | 'palm' | 'tall' | 'scrub';
-/** A kind of tree: near model of about 350 triangles, and a closed outline for far away. */
+export type TreeKind = 'dome' | 'dome2' | 'dome3' | 'tiers' | 'palm' | 'royal' | 'tall' | 'scrub';
+/** A kind of tree: a near model of 500 to 1100 triangles, all leaves and no solid shapes, and one of about 150 for further off. */
 export interface Tree { near: Shape; far: Shape }
 
 /**
@@ -100,59 +110,84 @@ export interface Tree { near: Shape; far: Shape }
 function dome(seed: number): Tree {
   const near = new Plant(), far = new Plant(), random = mulberry32(seed), turn = random() * 6.3;
   const fork = 3.1 + random() * 0.6;
-  near.bark([0, 0, 0], [0.05, fork + 0.6, 0], 0.17, 0.11, '#c4b29c'); far.bark([0, 0, 0], [0, fork + 0.6, 0], 0.17, 0.12, '#c4b29c', 3);
+  const bow = 0.12 + random() * 0.12, bark = '#b5a48f';
+  near.trunk([[0, 0, 0, 0.17], [bow, fork * 0.55, bow * 0.6, 0.145], [0.05, fork + 0.6, 0, 0.11]], bark); far.trunk([[0, 0, 0, 0.17], [0.05, fork + 0.6, 0, 0.12]], bark, 3);
   const clumps = [[0, 5.5 + random() * 0.5, 0, 1.75]];
   for (let i = 0; i < 3; i++) { const a = turn + i * 2.1 + random() * 0.7, out = 1.25 + random() * 0.55; clumps.push([Math.cos(a) * out, 4.1 + random() * 1.5, Math.sin(a) * out, 1.15 + random() * 0.45]); }
   clumps.push([(random() - 0.5) * 1.4, 6.7 + random() * 0.7, (random() - 0.5) * 1.4, 0.9 + random() * 0.3]);
   clumps.forEach(([x, y, z, r], i) => {
-    if (i && i < 4) near.bark([0.05, fork, 0], [x, y - 0.3, z], 0.08, 0.04, '#c4b29c', 3);
-    // A small dark heart only: a bigger one shows its flat sides between the leaves.
-    near.tint('#66754a').core(x, y, z, r * 0.42, r * 0.38, 0);
-    near.tint(i % 2 ? '#8a9a63' : '#97a56b').crown(x, y, z, r, r * 0.88, Math.round(r * 12), r * 1.05, 'broad', random);
-    far.tint(i % 2 ? '#6f804f' : '#798957').core(x, y, z, r * 0.98, r * 0.84, 0);
+    if (i < 4) { const mx = 0.05 + (x - 0.05) * 0.55, my = fork + (y - fork) * 0.38, mz = z * 0.55; near.bark([0.05, fork + 0.1, 0], [mx, my, mz], 0.085, 0.06, bark, 5).bark([mx, my, mz], [x, y + r * 0.3, z], 0.06, 0.025, bark, 4); }
+    // Shaded boughs inside, light ones over them: the depth of the crown comes from leaves alone.
+    near.tint('#6c7b50').crown(x, y - r * 0.06, z, r * 0.56, r * 0.5, Math.round(r * 7), r * 1.05, 'broad', random);
+    near.tint(i % 2 ? '#8a9a63' : '#97a56b').crown(x, y, z, r, r * 0.88, Math.round(r * 19), r * 0.92, 'broad', random);
+    outskirts(far, x, y, z, r, r * 0.88, i % 2 ? '#8b9b62' : '#97a76c', '#74845a', 'broad', random);
   });
   return { near, far };
+}
+/** A clump of a crown seen from further off: a dark heart, with a few big boughs that hide it and break its outline. */
+function outskirts(p: Plant, x: number, y: number, z: number, rx: number, ry: number, light: string, dark: string, cell: Cell, random: () => number): void {
+  p.tint(dark).core(x, y, z, rx * 0.74, ry * 0.72, 0);
+  p.tint(light).crown(x, y, z, rx, ry, Math.max(5, Math.round(rx * 6)), rx * 1.5, cell, random);
 }
 /** Level tiers round a straight trunk: bàng Đài Loan (Terminalia mantaly), as in the median of Dương Đình Nghệ. */
 function tiers(): Tree {
   const near = new Plant(), far = new Plant(), random = mulberry32(32), [u0, v0, u1, v1] = CELL.fine;
-  near.bark([0, 0, 0], [0, 8.6, 0], 0.15, 0.04, '#c0b5a0', 5); far.bark([0, 0, 0], [0, 8.4, 0], 0.15, 0.05, '#c0b5a0', 3);
-  for (const [y, r, n] of [[3.3, 3.1, 9], [4.7, 2.8, 9], [6, 2.2, 8], [7.2, 1.6, 7], [8.3, 0.9, 6]]) {
+  near.trunk([[0, 0, 0, 0.14], [0, 8.6, 0, 0.04]], '#b3a894', 7); far.bark([0, 0, 0], [0, 8.4, 0], 0.15, 0.05, '#c0b5a0', 3);
+  for (const [y, r, n] of [[3.3, 3.1, 12], [4.7, 2.8, 11], [6, 2.2, 10], [7.2, 1.6, 8], [8.3, 0.9, 6]]) {
     for (let i = 0; i < n; i++) {
       const a = (i + random() * 0.5) / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), w = r * 0.72, lift = random() * 0.45 - 0.1;
       const at = (out: number, side: number) => near.corner(c * out - s * side, y + lift + (out < r / 2 ? 0 : 0.4), s * out + c * side, c * 0.3, 0.9, s * 0.3, side > 0 ? u1 : u0, out > r / 2 ? v1 : v0);
       near.tint(i % 2 ? '#a3b774' : '#8fa564');
       at(0.05, -w); at(0.05, w); at(r * 1.08, w); at(0.05, -w); at(r * 1.08, w); at(r * 1.08, -w);
-      if (i % 3 === 0) near.bark([0, y - 0.35, 0], [c * r * 0.8, y + 0.15, s * r * 0.8], 0.04, 0.02, '#c0b5a0', 3);
+      // Twigs standing up from the tier: seen from the side it is more than a line.
+      const q = r * (0.45 + random() * 0.4), h = 0.34 + random() * 0.16, up = (e: number, f: number) => near.corner(c * q - s * e * w * 0.7, y + lift + 0.12 + f * h, s * q + c * e * w * 0.7, c * 0.4, 0.8, s * 0.4, e > 0 ? u1 : u0, f > 0 ? v1 - 0.12 : v0 + 0.12);
+      up(-1, -1); up(1, -1); up(1, 1); up(-1, -1); up(1, 1); up(-1, 1);
+      if (i % 2 === 0) near.bark([0, y - 0.35, 0], [c * r * 0.8, y + 0.15, s * r * 0.8], 0.04, 0.02, '#b3a894', 3);
     }
-    far.tint('#83975b').core(0, y + 0.15, 0, r * 0.92, 0.4, 0);
+    far.tint('#6d7f4a').core(0, y + 0.15, 0, r * 0.62, 0.3, 0);
+    far.tint('#95a96a'); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), w = r * 0.75, at = (out: number, side: number) => far.corner(c * out - s * side, y + (out < r / 2 ? 0.05 : 0.42), s * out + c * side, c * 0.3, 0.9, s * 0.3, side > 0 ? u1 : u0, out > r / 2 ? v1 : v0); at(0, -w); at(0, w); at(r * 1.08, w); at(0, -w); at(r * 1.08, w); at(r * 1.08, -w); }
   }
   return { near, far };
 }
+/** Fronds that rise from the head of a palm at height `top` and bend down under their own weight, folded along the rib. */
+function frond(p: Plant, top: number, a: number, rise: number, long: number, wide: number, steps: number, fold: number): void {
+  const c = Math.cos(a), s = Math.sin(a), row: [number, number][] = [], [u0, v0, u1, v1] = CELL.frond, vm = (v0 + v1) / 2;
+  for (let k = 0; k <= steps; k++) { const t = k / steps; row.push([long * t * Math.cos(rise * 0.7), top + long * (Math.sin(rise) * t - 0.62 * t * t * (1.15 - rise * 0.35))]); }
+  for (let k = 0; k < steps; k++) for (const side of fold ? [-1, 1] : [0]) {
+    // Two halves that hang from the rib like a roof, or one flat strip for far away.
+    const at = (j: number, e: number) => { const w = side ? (e ? side : 0) : e ? 1 : -1; p.corner(c * row[j][0] - s * w * wide, row[j][1] - (side && e ? fold : 0), s * row[j][0] + c * w * wide, c * 0.4 - s * side * 0.45, 0.75, s * 0.4 + c * side * 0.45, u0 + (u1 - u0) * j / steps, w ? w > 0 ? v1 : v0 : vm); };
+    at(k, 0); at(k, 1); at(k + 1, 1); at(k, 0); at(k + 1, 1); at(k + 1, 0);
+  }
+}
 /** Date palm: chà là, round the green corners at Mễ Trì. */
 function palm(): Tree {
-  const near = new Plant(), far = new Plant(), random = mulberry32(33), [u0, v0, u1, v1] = CELL.frond;
-  near.bark([0, 0, 0], [0, 3, 0], 0.3, 0.24, '#7d6a50', 7); near.bark([0, 2.5, 0], [0, 3.3, 0], 0.24, 0.42, '#6f5d43', 7);
+  const near = new Plant(), far = new Plant(), random = mulberry32(33);
+  // The trunk is ringed with the stumps of old fronds.
+  for (let i = 0; i < 9; i++) near.bark([0, i * 0.34, 0], [0, i * 0.34 + 0.36, 0], 0.25 + (i ? 0 : 0.08), 0.31, i % 2 ? '#74624a' : '#7d6a50', 9);
+  near.bark([0, 2.9, 0], [0, 3.35, 0], 0.27, 0.4, '#6f5d43', 9);
   far.bark([0, 0, 0], [0, 3.3, 0], 0.3, 0.3, '#7d6a50', 4);
-  const frond = (p: Plant, a: number, rise: number, long: number, wide: number) => {
-    const c = Math.cos(a), s = Math.sin(a), steps = p === near ? 4 : 2, row: [number, number][] = [];
-    for (let k = 0; k <= steps; k++) { const t = k / steps; row.push([long * t * Math.cos(rise * 0.7), 3.2 + long * (Math.sin(rise) * t - 0.62 * t * t * (1.15 - rise * 0.35))]); }
-    for (let k = 0; k < steps; k++) {
-      const at = (j: number, side: number) => p.corner(c * row[j][0] - s * side * wide, row[j][1], s * row[j][0] + c * side * wide, c * 0.5, 0.75, s * 0.5, u0 + (u1 - u0) * j / steps, side > 0 ? v1 : v0);
-      at(k, -1); at(k, 1); at(k + 1, 1); at(k, -1); at(k + 1, 1); at(k + 1, -1);
-    }
-  };
-  for (let i = 0; i < 26; i++) { near.tint(i % 5 ? '#7f9455' : '#98975a'); frond(near, i * GOLDEN, 1.25 - i * 0.055, 2.9 + random() * 0.5, 0.62); }
-  far.tint('#74884e'); for (let i = 0; i < 9; i++) frond(far, i * GOLDEN, 1 - i * 0.12, 3, 0.8);
+  for (let i = 0; i < 34; i++) { near.tint(i > 30 ? '#98875a' : i % 5 ? '#7f9455' : '#8f9a5c'); frond(near, 3.2, i * GOLDEN, 1.3 - i * 0.044, 2.9 + random() * 0.5, 0.62, 5, 0.2); }
+  far.tint('#74884e'); for (let i = 0; i < 12; i++) frond(far, 3.2, i * GOLDEN, 1.15 - i * 0.1, 3, 0.8, 2, 0);
+  return { near, far };
+}
+/** Royal palm: cau vua, beside the avenues of the convention center and the museum. 7 m of smooth trunk, a green shaft, then the fronds. */
+function royal(): Tree {
+  const near = new Plant(), far = new Plant(), random = mulberry32(37);
+  near.trunk([[0, 0, 0, 0.2], [0, 1.6, 0, 0.24], [0, 4.2, 0, 0.21], [0, 6, 0, 0.15]], '#b7b2a6', 10).bark([0, 6, 0], [0, 7.05, 0], 0.17, 0.1, '#7f9a5a', 10);
+  far.bark([0, 0, 0], [0, 6.2, 0], 0.23, 0.16, '#b7b2a6', 4).bark([0, 6.2, 0], [0, 7.05, 0], 0.17, 0.1, '#7f9a5a', 4);
+  for (let i = 0; i < 17; i++) { near.tint(i % 4 ? '#7d9753' : '#8ca25f'); frond(near, 7, i * GOLDEN, 1.35 - i * 0.075, 2.8 + random() * 0.5, 0.6, 5, 0.28); }
+  far.tint('#758b4f'); for (let i = 0; i < 9; i++) frond(far, 7, i * GOLDEN, 1.25 - i * 0.13, 3, 0.75, 2, 0);
   return { near, far };
 }
 /** Taller open tree of yards and parks, several crowns on one trunk. */
 function tall(): Tree {
   const near = new Plant(), far = new Plant(), random = mulberry32(34);
-  near.bark([0, 0, 0], [0.2, 6, 0], 0.24, 0.15, '#bda98e'); far.bark([0, 0, 0], [0.2, 6, 0], 0.24, 0.15, '#bda98e', 3);
-  for (const [x, y, z, r, n] of [[0.1, 9.6, 0.2, 2.3, 26], [1.8, 7.4, 0.6, 1.9, 20], [-1.5, 7.1, 1.1, 1.8, 19], [-0.3, 6.8, -1.8, 1.9, 20]]) {
-    near.bark([0.15, 5, 0], [x, y - 0.6, z], 0.1, 0.05, '#bda98e', 3);
-    near.tint('#4f5e38').core(x, y, z, r * 0.7, r * 0.7, 0); near.tint('#91a168').crown(x, y, z, r, r * 0.95, n, 2.1, 'fine', random); far.tint('#788a56').core(x, y, z, r * 0.98, r * 0.95, 0);
+  const bark = '#a99680';
+  near.trunk([[0, 0, 0, 0.24], [-0.08, 3, 0.06, 0.19], [0.2, 6, 0, 0.14]], bark, 9); far.trunk([[0, 0, 0, 0.24], [0.2, 6, 0, 0.15]], bark, 3);
+  for (const [x, y, z, r, n] of [[0.1, 9.6, 0.2, 2.3, 46], [1.8, 7.4, 0.6, 1.9, 36], [-1.5, 7.1, 1.1, 1.8, 34], [-0.3, 6.8, -1.8, 1.9, 36]]) {
+    near.bark([0.1, 4.6, 0], [x * 0.6, y - 1.2, z * 0.6], 0.1, 0.07, bark, 5).bark([x * 0.6, y - 1.2, z * 0.6], [x, y + r * 0.3, z], 0.07, 0.025, bark, 4);
+    near.tint('#6a794f').crown(x, y, z, r * 0.58, r * 0.55, Math.round(n * 0.36), 2.1, 'fine', random); near.tint('#91a168').crown(x, y, z, r, r * 0.95, n, 1.8, 'fine', random);
+    outskirts(far, x, y, z, r, r * 0.95, '#90a269', '#74845a', 'fine', random);
   }
   return { near, far };
 }
@@ -160,12 +195,15 @@ function tall(): Tree {
 function scrub(): Tree {
   const near = new Plant(), far = new Plant(), random = mulberry32(35);
   for (const [x, z, r] of [[0, 0, 1.3], [1.4, 0.5, 0.9], [-1.1, 0.9, 0.95]]) {
-    near.tint('#505f38').core(x, r * 0.5, z, r * 0.8, r * 0.75, 0); near.tint('#8d9c60').crown(x, r * 0.62, z, r, r * 0.95, 12, 1.5, x ? 'fine' : 'broad', random); far.tint('#73834f').core(x, r * 0.55, z, r, r * 0.9, 0);
+    near.tint('#56653e').crown(x, r * 0.5, z, r * 0.6, r * 0.6, 8, 1.4, x ? 'fine' : 'broad', random); near.tint('#8d9c60').crown(x, r * 0.62, z, r, r * 0.95, 22, 1.25, x ? 'fine' : 'broad', random); outskirts(far, x, r * 0.55, z, r, r * 0.9, '#8d9d64', '#74845a', 'fine', random);
   }
   return { near, far };
 }
-const FOREST: Partial<Record<TreeKind, Tree>> = {}, PLANT: Record<TreeKind, () => Tree> = { dome: () => dome(31), dome2: () => dome(47), dome3: () => dome(58), tiers, palm, tall, scrub };
+const FOREST: Partial<Record<TreeKind, Tree>> = {}, PLANT: Record<TreeKind, () => Tree> = { dome: () => dome(31), dome2: () => dome(47), dome3: () => dome(58), tiers, palm, royal, tall, scrub };
 export const tree = (kind: TreeKind): Tree => FOREST[kind] ??= PLANT[kind]();
+
+/** Crown of a tree too far off for anything more: a leafy lump of radius 1. */
+export const lump = (): Shape => new Plant().tint('#849563').core(0, 0, 0, 1, 1, 0);
 
 /** Clipped hedge along +z, 2 m long, with leaves standing over its edges. */
 export function hedge(): Shape {

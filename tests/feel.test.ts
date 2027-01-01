@@ -16,6 +16,9 @@ const rolling = (id: typeof CAR_IDS[number], track: Track, s: number, d: number,
   return car;
 };
 
+/** Sideways push of a held key, m/s2, as somebody who has driven for a while expects it. */
+const push = (v: number) => 0.6 * G * (1 + (handling.fastGrip - 1) * clamp((v - handling.fastFrom) / (handling.fastTo - handling.fastFrom), 0, 1));
+
 describe.each(CAR_IDS)('%s on the keyboard', id => {
   it.each([40, 60, 100, 150, 200])('answers a held key smoothly and settles at once when it is let go, at %i km/h', kmh => {
     const car = rolling(id, flat, 5000, 21, kmh, 0), keys = new KeySteer();
@@ -27,8 +30,9 @@ describe.each(CAR_IDS)('%s on the keyboard', id => {
       slip = Math.max(slip, Math.abs(Math.atan2(car.vx * Math.cos(car.heading) - car.vz * Math.sin(car.heading), car.forwardSpeed)));
     }
     console.log(`FEEL ${id} ${kmh}: most ${most.toFixed(2)} g, first 0.15 s ${early.toFixed(2)} g, 0.45 s after release ${after.toFixed(2)} g, slip ${(slip * 57.3).toFixed(1)} deg`);
-    expect(early).toBeLessThan(0.25);
-    expect(most).toBeGreaterThan(0.35); expect(most).toBeLessThan(kmh >= 100 ? 0.95 : 1.05);
+    // Faster than in town the tyres hold more, and the answer comes sooner; it still builds up and does not jump.
+    expect(early).toBeLessThan(kmh >= 100 ? 0.45 : 0.25);
+    expect(most).toBeGreaterThan(0.35); expect(most).toBeLessThan(kmh >= 100 ? 1.8 : 1.05);
     expect(after).toBeLessThan(kmh >= 100 ? 0.11 : 0.08);
     expect(slip).toBeLessThan(0.09);
   });
@@ -45,6 +49,24 @@ describe.each(CAR_IDS)('%s on the keyboard', id => {
       expect(moved, `${key > 0 ? 'left' : 'right'}, ${hold} s, throttle ${throttle}`).toBeGreaterThan(least); expect(moved).toBeLessThan(9.5); expect(slip).toBeLessThan(0.06); expect(car.impact).toBe(0);
     }
   });
+  it('turns at speed much as it does in town: no lazier in the first half second, and the nose comes round nearly as fast', () => {
+    const turn = (kmh: number) => {
+      const car = rolling(id, flat, 12000, 23, kmh, 0), keys = new KeySteer(), assist = new RoadAssist();
+      let most = 0;
+      for (let t = 0; t < 0.5; t += DT) { car.step(DT, { throttle: 0.3, brake: 0, steer: assist.update(car, 1, keys.update(1, car.speed, DT)), handbrake: false }); most = Math.max(most, car.yaw); }
+      return { yaw: most, moved: 23 - car.d };
+    };
+    const town = turn(60);
+    for (const [kmh, share] of [[100, 0.85], [150, 0.65], [200, 0.55], [250, 0.45]]) {
+      const fast = turn(kmh);
+      expect(fast.yaw / town.yaw, `${kmh} km/h`).toBeGreaterThan(share); expect(fast.moved, `${kmh} km/h`).toBeGreaterThan(town.moved);
+    }
+  });
+  it.each([60, 70, 75, 80, 90, 120])('comes back in line after a key held for a second, also where the extra grip sets in, at %i km/h', kmh => {
+    const car = rolling(id, flat, 12000, 23, kmh, 0), keys = new KeySteer(), assist = new RoadAssist();
+    for (let t = 0; t < 3; t += DT) { const key = t < 1 ? 1 : 0; car.step(DT, { throttle: 0.3, brake: 0, steer: assist.update(car, key, keys.update(key, car.speed, DT)), handbrake: false }); }
+    expect(23 - car.d).toBeLessThan(9.5); expect(Math.abs(car.heading)).toBeLessThan(0.03); expect(car.impact).toBe(0);
+  });
   it('follows the bends of the road with no key held, on every level', () => {
     for (const kmh of [60, 100, 150]) for (const [d, high] of [[6.45, true], [24.8, false]] as const) {
       const car = rolling(id, road, 150, d, kmh, high ? road.deckY(150) : 0);
@@ -59,15 +81,18 @@ describe.each(CAR_IDS)('%s on the keyboard', id => {
       expect(worst).toBeLessThan(kmh > 120 ? 2 : 1);
     }
   });
-  it.each([60, 100, 150])('lets a person with 0.25 s reaction change lane and stay there at %i km/h', kmh => {
+  it.each([60, 100, 150, 200].flatMap(kmh => [0.7, 1, 1.3].map(answer => [kmh, answer])))('lets a person with 0.25 s reaction change lane and stay there at %i km/h, who takes the car for %f as quick as it is', (kmh, answer) => {
     const car = rolling(id, road, 300, 2.7, kmh, road.deckY(300)), keys = new KeySteer(), assist = new RoadAssist();
     const trace: string[] = [];
+    // They know how the car answers, within a third, and which keys they are about to press.
     const wanted: number[] = []; let presses = 0, last = 0, worst = 0, t = 0;
     for (; t < 12; t += DT) {
       const goal = 6.45, frame = road.route.frame(car.s), v = car.speed;
       const away = -(car.vx * Math.cos(frame.heading) - car.vz * Math.sin(frame.heading));          // speed to the right
-// They let go early enough: reaction time, plus the way the car needs to straighten at 0.4 g.
-      const miss = goal - (car.d + away * 0.25 + away * Math.abs(away) / (2 * 0.4 * G));
+      // Where the car will be when the next key counts, and the way it needs to straighten after that.
+      let d = car.d, pace = away;
+      for (const k of wanted.slice(-Math.round(0.25 / DT))) { pace = k ? clamp(pace - k * answer * push(v) * DT, -handling.crossing, handling.crossing) : pace * (1 - DT / 0.35); d += pace * DT; }
+      const miss = goal - (d + pace * 0.35);
       wanted.push(miss > 0.8 ? -1 : miss < -0.8 ? 1 : 0);
       const key = wanted[Math.max(0, wanted.length - 1 - Math.round(0.25 / DT))];
       if (key !== last) trace.push(`${t.toFixed(1)}s ${key < 0 ? 'R' : key ? 'L' : '-'} d${car.d.toFixed(1)}`);

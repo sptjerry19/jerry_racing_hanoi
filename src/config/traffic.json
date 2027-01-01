@@ -16,8 +16,8 @@
   "far": 400,
   "room": { "ahead": 45, "behind": 28 },
   "models": 10,
-  "triangles": { "car": [9000, 2400, 420], "bike": [1600, 500, 130] },
-  "reach": { "near": 42, "middle": 150, "bike": 0.6, "shadow": 60 },
+  "triangles": { "car": [15000, 3600, 600], "bike": [8000, 1800, 260] },
+  "reach": { "near": 38, "middle": 150, "bike": 0.6, "shadow": 60 },
   "colours": ["#eceeed", "#eceeed", "#eceeed", "#b9bdc0", "#b9bdc0", "#17191c", "#17191c", "#4d5358", "#8f1d1f", "#24406f", "#5a4632", "#b8902f", "#2f5d50"],
   "bikes": ["#a32020", "#17191c", "#17191c", "#e4e4e0", "#6d7277", "#24406f", "#2f6f7a"],
   "clothes": ["#2f4a63", "#7a3b36", "#5b6b52", "#c9c3b2", "#33363a", "#8a7a5c", "#6f4a78", "#3f7f86", "#b8683a"]

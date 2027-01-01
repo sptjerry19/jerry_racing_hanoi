@@ -23,7 +23,7 @@ export class Crowd extends Group {
 
   constructor(pools: Pool[]) {
     super();
-    this.pools = pools.map(p => { const kept = { ...p, mesh: null as unknown as InstancedMesh, room: 0 }; this.resize(kept, 64); return kept; });
+    this.pools = pools.map(p => { const kept = { ...p, mesh: null as unknown as InstancedMesh, room: 0 }; this.resize(kept, 512); return kept; });
     this.matrixAutoUpdate = false;
   }
 
@@ -82,7 +82,8 @@ export class Crowd extends Group {
         }
       }
       mesh.count = n; mesh.visible = n > 0;
-      mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor!.needsUpdate = true;
+      // Only what is shown goes to the graphics card, not the room for more.
+      for (const [list, size] of [[mesh.instanceMatrix, 16], [mesh.instanceColor!, 3]] as const) { list.clearUpdateRanges(); if (n) { list.addUpdateRange(0, n * size); list.needsUpdate = true; } }
     }
   }
 }
